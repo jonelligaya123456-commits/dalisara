@@ -1,0 +1,34 @@
+# dependencies
+/node_modules
+
+# Next.js output
+/.next
+/out
+
+# test output
+/playwright-report
+/test-results
+/coverage
+
+# local QA and owner-review evidence
+/artifacts
+/docs/IMPLEMENTATION_PROGRESS.md
+/docs/PHASE_5_OWNER_MANUAL_TEST_SCRIPT.md
+/docs/PHASE_8_OWNER_RELEASE_TEST_SCRIPT.md
+
+# deterministic Playwright baselines under tests/ are intentionally versioned
+
+# local tooling
+*.tsbuildinfo
+.DS_Store
+.idea/
+.vscode/
+*.swp
+.env*
+!.env.example
+
+# logs
+npm-debug.log*
+pnpm-debug.log*
+yarn-debug.log*
+yarn-error.log*

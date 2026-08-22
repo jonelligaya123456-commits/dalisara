@@ -1,0 +1,123 @@
+:root {
+  --shell: #f5f1e8;
+  --limestone: #e8e1d5;
+  --paper: #fffdf8;
+  --deep: #17342d;
+  --secondary: #405a52;
+  --muted: #586760;
+  --border-strong: #708078;
+  --divider-soft: #c9c4b9;
+  --action: #1e5648;
+  --action-hover: #16463c;
+  --link: #245e50;
+  --focus-ink: #9f3f1e;
+  --focus-halo: #fffdf8;
+  --selected-bg: #d7e5de;
+  --selected-ink: #2e6758;
+  --error: #9a342e;
+  --error-bg: #f6e3df;
+  --warning: #79510b;
+  --warning-bg: #f3e6c8;
+  --success: #2f654f;
+  --success-bg: #dbeadf;
+  --info: #315d68;
+  --info-bg: #dbe9ec;
+  --space-1: 4px;
+  --space-2: 8px;
+  --space-3: 16px;
+  --space-4: 24px;
+  --space-5: 32px;
+  --space-6: 48px;
+  --space-7: 64px;
+  --space-8: 96px;
+  --space-9: 128px;
+  --width-reading: 680px;
+  --width-transaction: 800px;
+  --width-standard: 1120px;
+  --width-wide: 1320px;
+  --width-shell: 1440px;
+  --page-gutter: clamp(20px, 4.45vw, 64px);
+  --radius-square: 0;
+  --radius-subtle: 4px;
+  --radius-contained: 8px;
+  --font-display: var(--font-newsreader), Georgia, "Times New Roman", serif;
+  --font-body: var(--font-manrope), Arial, Helvetica, sans-serif;
+  --motion-fast: 160ms;
+  --motion-standard: 260ms;
+  --motion-editorial: 720ms;
+  --motion-ease-standard: cubic-bezier(.2, .7, .2, 1);
+  --motion-ease-emphasis: cubic-bezier(.16, 1, .3, 1);
+  --motion-distance-small: 8px;
+  --motion-distance-medium: 20px;
+}
+
+* { box-sizing: border-box; }
+html { scroll-behavior: auto; }
+body { margin: 0; color: var(--deep); background: var(--shell); font-family: var(--font-body); font-size: 17px; line-height: 1.65; text-rendering: optimizeLegibility; }
+img { max-width: 100%; }
+a { color: var(--link); }
+a:hover { text-decoration-thickness: 2px; }
+button, input, select, textarea { font: inherit; }
+:focus-visible { outline: 3px solid var(--focus-ink); outline-offset: 4px; box-shadow: 0 0 0 2px var(--focus-halo); }
+.surface-deep :focus-visible { outline-color: var(--focus-halo); box-shadow: 0 0 0 2px var(--deep), 0 0 0 5px var(--focus-ink); }
+::selection { color: var(--deep); background: var(--selected-bg); }
+h1, h2, h3, p { text-wrap: pretty; }
+main { overflow: clip; }
+.reading-shell { width: min(calc(100% - (2 * var(--page-gutter))), var(--width-reading)); margin-inline: auto; }
+.standard-shell { width: min(calc(100% - (2 * var(--page-gutter))), var(--width-standard)); margin-inline: auto; }
+.wide-shell { width: min(calc(100% - (2 * var(--page-gutter))), var(--width-wide)); margin-inline: auto; }
+.surface-deep { color: var(--paper); background: var(--deep); }
+.surface-paper { background: var(--paper); }
+.surface-limestone { background: var(--limestone); }
+.visually-hidden { position: absolute !important; width: 1px !important; height: 1px !important; padding: 0 !important; margin: -1px !important; overflow: hidden !important; clip: rect(0, 0, 0, 0) !important; white-space: nowrap !important; border: 0 !important; }
+
+@media (max-width: 760px) {
+  body { font-size: 16px; }
+}
+
+@media (max-width: 640px) {
+  :root { --motion-distance-medium: 12px; }
+}
+
+@media (max-width: 360px) {
+  :root { --page-gutter: 16px; }
+}
+
+@keyframes editorial-settle-y {
+  from { transform: translateY(var(--motion-distance-medium)); }
+  to { transform: translateY(0); }
+}
+
+@keyframes editorial-settle-x {
+  from { transform: translateX(var(--motion-distance-medium)); }
+  to { transform: translateX(0); }
+}
+
+@keyframes image-settle {
+  from { transform: scale(1.018); }
+  to { transform: scale(1); }
+}
+
+@keyframes state-enter {
+  from { opacity: .86; }
+  to { opacity: 1; }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after {
+    scroll-behavior: auto !important;
+    animation: none !important;
+    transition-duration: .01ms !important;
+    transition-delay: 0ms !important;
+  }
+}
+
+@media (forced-colors: active) {
+  * { forced-color-adjust: auto; }
+  :focus-visible { outline: 3px solid Highlight; box-shadow: none; }
+}
+
+@media print {
+  body { color: #000; background: #fff; }
+  *, *::before, *::after { animation: none !important; transition: none !important; }
+}

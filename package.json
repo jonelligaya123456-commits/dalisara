@@ -1,0 +1,48 @@
+{
+  "name": "dalisara-resort",
+  "version": "0.1.0",
+  "private": true,
+  "packageManager": "pnpm@11.7.0",
+  "engines": {
+    "node": ">=20.9.0"
+  },
+  "scripts": {
+    "dev": "next dev",
+    "build": "next build",
+    "capture:owner-review": "node scripts/capture-owner-review.mjs",
+    "capture:phase4": "node scripts/capture-phase4.mjs",
+    "capture:phase5": "node scripts/capture-phase5.mjs",
+    "capture:phase5:surgical": "node scripts/capture-phase5-surgical.mjs",
+    "capture:phase6": "node scripts/capture-phase6.mjs",
+    "measure:phase4": "node scripts/measure-phase4.mjs",
+    "measure:phase5": "node scripts/measure-phase5.mjs",
+    "measure:phase6": "node scripts/measure-phase6.mjs",
+    "measure:phase6:lighthouse": "node scripts/measure-phase6-lighthouse.mjs",
+    "measure:phase8": "node scripts/measure-phase8.mjs",
+    "measure:phase8:lighthouse": "node scripts/measure-phase8-lighthouse.mjs",
+    "audit:public": "node scripts/audit-public-baseline.mjs",
+    "source:hygiene": "node scripts/source-hygiene.mjs",
+    "start": "next start",
+    "lint": "eslint .",
+    "typecheck": "tsc --noEmit",
+    "test:unit": "vitest run",
+    "test:e2e": "playwright test"
+  },
+  "dependencies": {
+    "next": "16.3.2",
+    "react": "19.2.8",
+    "react-dom": "19.2.8",
+    "zod": "4.4.3"
+  },
+  "devDependencies": {
+    "@axe-core/playwright": "4.13.0",
+    "@playwright/test": "1.62.1",
+    "@types/node": "26.2.0",
+    "@types/react": "19.2.18",
+    "@types/react-dom": "19.2.4",
+    "eslint": "9.39.5",
+    "eslint-config-next": "16.3.2",
+    "typescript": "6.0.3",
+    "vitest": "4.1.11"
+  }
+}

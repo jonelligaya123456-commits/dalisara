@@ -1,0 +1,10 @@
+.groups { width: min(calc(100% - (2 * var(--page-gutter))), var(--width-standard)); margin: 0 auto; padding-bottom: 120px; }
+.groups > section { display: grid; grid-template-columns: .55fr 1.45fr; gap: 64px; padding: 64px 0; border-top: 1px solid var(--border-strong); }
+.groups h2 { margin: 0; font-family: var(--font-display); font-size: clamp(2rem, 3.5vw, 3.2rem); font-weight: 500; line-height: 1.05; }
+.questions details { border-bottom: 1px solid var(--divider-soft); }
+.questions details:first-child { border-top: 1px solid var(--divider-soft); }
+.questions summary { min-height: 64px; display: flex; align-items: center; justify-content: space-between; gap: 24px; cursor: pointer; font-weight: 600; }
+.questions summary::after { content: "+"; font-size: 1.4rem; font-weight: 400; }
+.questions details[open] summary::after { content: "−"; }
+.questions p { max-width: 680px; margin: 0; padding: 0 0 32px; color: var(--secondary); }
+@media (max-width: 760px) { .groups { padding-bottom: 80px; } .groups > section { grid-template-columns: 1fr; gap: 32px; } .questions summary { min-height: 72px; } }

@@ -1,0 +1,6 @@
+.notFound { display: grid; grid-template-columns: 1.2fr .8fr; gap: 48px 96px; width: min(calc(100% - (2 * var(--page-gutter))), var(--width-wide)); min-height: 68vh; margin: 0 auto; padding: 120px 0; align-content: center; }
+.notFound > p { grid-column: 1 / -1; margin: 0; color: var(--muted); font-size: .78rem; font-weight: 600; letter-spacing: .08em; text-transform: uppercase; }
+.notFound h1 { margin: 0; font-family: var(--font-display); font-size: clamp(4rem, 8vw, 8rem); font-weight: 420; line-height: .9; letter-spacing: -.04em; }
+.notFound > div { align-self: end; display: grid; gap: 16px; }
+.notFound > div p { color: var(--secondary); }
+@media (max-width: 760px) { .notFound { grid-template-columns: 1fr; padding: 80px 0; } .notFound h1 { font-size: clamp(3.35rem, 16vw, 4.1rem); } }

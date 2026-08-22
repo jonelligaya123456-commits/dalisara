@@ -1,0 +1,8 @@
+.boundary { display: grid; grid-template-columns: 1fr 1fr; gap: 80px; width: min(calc(100% - (2 * var(--page-gutter))), var(--width-standard)); margin: 0 auto 112px; }
+.boundary h2, .paths h2 { margin: 0; font-family: var(--font-display); font-size: clamp(2.2rem, 4vw, 3.8rem); font-weight: 500; line-height: 1.04; }
+.paths { display: grid; grid-template-columns: repeat(3, 1fr); gap: 1px; background: var(--border-strong); border-block: 1px solid var(--border-strong); }
+.paths article { min-width: 0; padding: 64px max(32px, calc((100vw - var(--width-wide)) / 6)); background: var(--limestone); }
+.paths span { color: var(--muted); font-size: .75rem; font-weight: 600; }
+.paths p { color: var(--secondary); }
+@media (max-width: 900px) { .boundary, .paths { grid-template-columns: 1fr; } .paths { gap: 0; } .paths article { padding: 56px 24px; border-bottom: 1px solid var(--border-strong); } }
+@media (max-width: 640px) { .boundary { margin-bottom: 80px; } }

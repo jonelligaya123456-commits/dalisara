@@ -1,0 +1,49 @@
+.openingMedia { width: min(calc(100% - (2 * var(--page-gutter))), var(--width-wide)); margin: 0 auto 112px; }
+.openingMedia :global(img) { animation: image-settle var(--motion-editorial) var(--motion-ease-emphasis) both; }
+.splitLead { display: grid; grid-template-columns: 1fr 1fr; gap: 96px; width: min(calc(100% - (2 * var(--page-gutter))), var(--width-standard)); margin: 0 auto; padding: 0 0 112px; }
+.splitLead h2, .chapter h2, .indexed h2, .quietIntro h2, .statement h2 { margin: 0; font-family: var(--font-display); font-size: clamp(2.8rem, 5.4vw, 5.2rem); font-weight: 450; line-height: .98; letter-spacing: -.03em; }
+.splitLead > div:last-child { align-self: end; max-width: 560px; }
+.chapter { display: grid; grid-template-columns: .72fr 1.28fr; gap: 8vw; align-items: center; padding: 120px max(32px, calc((100vw - var(--width-wide)) / 2)); }
+.chapterReverse { grid-template-columns: 1.2fr .8fr; }
+.chapterReverse > div:first-child { grid-column: 2; }
+.chapterReverse > figure { grid-row: 1; grid-column: 1; }
+.chapterCopy { max-width: 620px; }
+.chapterCopy p { color: var(--secondary); }
+.chapterList { list-style: none; margin: 32px 0; padding: 0; border-top: 1px solid var(--border-strong); }
+.chapterList li { padding: 16px 0; border-bottom: 1px solid var(--divider-soft); }
+.indexed { padding: 112px max(32px, calc((100vw - var(--width-wide)) / 2)); background: var(--limestone); }
+.indexed > header { display: grid; grid-template-columns: 1fr .7fr; gap: 80px; margin-bottom: 72px; }
+.indexed > header > p { align-self: end; max-width: 560px; }
+.indexList { list-style: none; margin: 0; padding: 0; border-top: 1px solid var(--border-strong); }
+.indexList > li { display: grid; grid-template-columns: 56px minmax(220px, .72fr) minmax(300px, 1fr) minmax(220px, .6fr); gap: 24px; padding: 32px 0; border-bottom: 1px solid var(--border-strong); }
+.indexList > li > span { color: var(--muted); font-size: .75rem; font-weight: 600; }
+.indexList h3 { margin: 0; font-family: var(--font-display); font-size: clamp(1.8rem, 3vw, 2.8rem); font-weight: 500; line-height: 1.05; }
+.indexList p { margin: 0; color: var(--secondary); }
+.indexList small { color: var(--muted); font-size: .82rem; line-height: 1.5; }
+.quietIntro { width: min(calc(100% - (2 * var(--page-gutter))), var(--width-reading)); margin: 0 auto; padding: 104px 0; }
+.quietIntro > p { margin-top: 32px; color: var(--secondary); font-size: 1.08rem; }
+.readingSections { width: min(calc(100% - (2 * var(--page-gutter))), var(--width-reading)); margin: 0 auto; padding: 0 0 120px; }
+.readingSections section { padding: 48px 0; border-top: 1px solid var(--border-strong); }
+.readingSections h2 { margin: 0 0 24px; font-family: var(--font-display); font-size: clamp(2.1rem, 4vw, 3.4rem); font-weight: 500; line-height: 1.08; }
+.readingSections h3 { margin: 32px 0 12px; font-size: 1.05rem; }
+.readingSections ul { padding-left: 1.2em; }
+.readingSections li { margin-bottom: 8px; }
+.statement { display: grid; grid-template-columns: 1fr .75fr; gap: 96px; padding: 112px max(32px, calc((100vw - var(--width-wide)) / 2)); color: var(--paper); background: var(--deep); }
+.statement p { align-self: end; max-width: 560px; color: #d7e1dc; }
+.infoBand { display: grid; grid-template-columns: 180px 1fr; gap: 32px; max-width: var(--width-standard); margin: 0 auto 96px; padding: 32px; background: var(--info-bg); border-left: 4px solid var(--info); }
+.infoBand strong { color: var(--info); font-size: .76rem; letter-spacing: .06em; text-transform: uppercase; }
+.infoBand p { margin: 0; }
+
+@media (max-width: 900px) {
+  .splitLead, .chapter, .chapterReverse, .indexed > header, .statement { grid-template-columns: 1fr; gap: 48px; }
+  .chapterReverse > div:first-child, .chapterReverse > figure { grid-column: auto; grid-row: auto; }
+  .indexList > li { grid-template-columns: 40px 1fr; }
+  .indexList > li > p, .indexList > li > small { grid-column: 2; }
+}
+
+@media (max-width: 640px) {
+  .openingMedia { margin-bottom: 80px; }
+  .splitLead { padding-bottom: 80px; }
+  .chapter, .indexed, .statement { padding: 80px var(--page-gutter); }
+  .infoBand { grid-template-columns: 1fr; margin: 0 var(--page-gutter) 72px; padding: 24px; }
+}

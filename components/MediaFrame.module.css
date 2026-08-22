@@ -1,0 +1,29 @@
+.frame { position: relative; width: 100%; min-width: 0; overflow: hidden; margin: 0; background: var(--limestone); }
+.frame img { object-fit: cover; }
+.frame[data-media-id="DAL-P3-001"] img { object-position: 54% 52%; }
+.frame[data-media-id="DAL-P3-002"] img { object-position: 50% 52%; }
+.frame[data-media-id="DAL-P3-003"] img { object-position: 50% 58%; }
+.frame[data-media-id="DAL-P3-004"] img { object-position: 56% 50%; }
+.frame[data-media-id="DAL-P3-005"] img { object-position: 50% 52%; }
+.frame[data-media-id="DAL-P3-006"] img { object-position: 50% 54%; }
+.frame[data-media-id="DAL-P3-007"] img { object-position: 50% 50%; }
+.frame[data-media-id="DAL-P3-008"] img { object-position: 58% 50%; }
+.frame[data-media-id="DAL-P3-009"] img { object-position: 58% 50%; }
+.frame[data-media-id="DAL-P3-010"] img { object-position: 50% 52%; }
+.horizon { aspect-ratio: 21 / 9; }
+.landscape { aspect-ratio: 3 / 2; }
+.portrait { aspect-ratio: 4 / 5; }
+.square { aspect-ratio: 1; }
+.practical { aspect-ratio: 4 / 3; }
+
+@media (max-width: 900px) {
+  .horizon { aspect-ratio: 3 / 2; }
+}
+
+@media (max-width: 640px) {
+  .horizon { aspect-ratio: 4 / 5; }
+  .frame[data-media-id="DAL-P3-001"] img { object-position: 47% 52%; }
+  .frame[data-media-id="DAL-P3-004"] img { object-position: 50% 50%; }
+  .frame[data-media-id="DAL-P3-008"] img { object-position: 54% 50%; }
+  .frame[data-media-id="DAL-P3-009"] img { object-position: 58% 50%; }
+}
