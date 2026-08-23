@@ -1,0 +1,529 @@
+.experience {
+  padding-bottom: clamp(72px, 9vw, 140px);
+}
+
+.sectionHeader {
+  display: grid;
+  grid-template-columns: minmax(0, 0.95fr) minmax(280px, 0.45fr);
+  gap: clamp(40px, 9vw, 144px);
+  align-items: end;
+  width: min(calc(100% - (2 * var(--p10-gutter))), var(--p10-max));
+  margin: 0 auto 48px;
+}
+
+.sectionHeader > div > p,
+.sectionHeader > p:first-child {
+  margin: 0 0 16px;
+  font-size: 0.7rem;
+  font-weight: 600;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+}
+
+.sectionHeader h2 {
+  max-width: 800px;
+  margin: 0;
+  font-family: var(--font-display);
+  font-size: clamp(2.8rem, 6vw, 6.4rem);
+  font-weight: 400;
+  line-height: 0.9;
+  letter-spacing: -0.045em;
+}
+
+.sectionHeader > p {
+  margin: 0;
+}
+
+.directControls {
+  position: absolute;
+  z-index: 9;
+  top: 82px;
+  right: var(--p10-gutter);
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  width: min(520px, calc(100% - (2 * var(--p10-gutter))));
+  border: 1px solid rgb(248 247 242 / 58%);
+  background: rgb(248 247 242 / 88%);
+  box-shadow: 0 12px 36px rgb(0 0 0 / 12%);
+  backdrop-filter: blur(12px);
+}
+
+.directControls button {
+  display: flex;
+  min-height: 56px;
+  padding: 12px 18px;
+  color: var(--p10-ink);
+  align-items: center;
+  justify-content: space-between;
+  border: 0;
+  border-right: 1px solid var(--p10-line);
+  background: transparent;
+  cursor: pointer;
+}
+
+.directControls button:last-child {
+  border-right: 0;
+}
+
+.directControls button[aria-pressed="true"] {
+  color: var(--p10-paper);
+  background: var(--p10-ink);
+}
+
+.directControls small {
+  font-size: 0.64rem;
+  font-variant-numeric: tabular-nums;
+}
+
+.stageRun {
+  position: relative;
+  height: 360vh;
+}
+
+.stage {
+  position: sticky;
+  top: 76px;
+  isolation: isolate;
+  width: 100%;
+  height: calc(100svh - 76px);
+  min-height: 620px;
+  overflow: hidden;
+  color: var(--p10-ink);
+  background: #d8d7ce;
+}
+
+.planField,
+.imagePlane,
+.architectureFrame {
+  position: absolute;
+  inset: 0;
+  transform-origin: 50% 55%;
+  will-change: transform, opacity, clip-path;
+}
+
+.planField {
+  z-index: 1;
+  background:
+    radial-gradient(circle at 72% 24%, rgb(255 255 255 / 62%), transparent 28%),
+    linear-gradient(105deg, #d9ddd3 0 18%, #ede9df 18% 58%, #d9ddd4 58% 100%);
+}
+
+.planField svg {
+  width: 100%;
+  height: 100%;
+}
+
+.coastWash {
+  fill: #8aa4a3;
+  opacity: 0.78;
+}
+
+.coastEdge {
+  fill: none;
+  stroke: #315d5b;
+  stroke-width: 3;
+}
+
+.guestPath {
+  fill: none;
+  stroke: #725542;
+  stroke-linecap: round;
+  stroke-width: 8;
+}
+
+.topology {
+  fill: none;
+  stroke: #6f7d71;
+  stroke-width: 2;
+  opacity: 0.48;
+}
+
+.placeLabels span {
+  position: absolute;
+  padding: 7px 10px;
+  border-left: 2px solid currentColor;
+  background: rgb(248 247 242 / 76%);
+  font-size: 0.68rem;
+  font-weight: 600;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+}
+
+.arrivalLabel { right: 8%; bottom: 11%; }
+.groveLabel { right: 33%; bottom: 26%; }
+.socialLabel { left: 38%; top: 47%; }
+.shoreLabel { left: 14%; top: 31%; }
+
+.imagePlane {
+  z-index: 2;
+  margin: 0;
+  background: var(--p10-moss);
+}
+
+.advancedLayer {
+  position: absolute;
+  z-index: 4;
+  inset: 0;
+  pointer-events: none;
+  will-change: opacity;
+}
+
+.advancedCanvas {
+  display: block;
+  width: 100%;
+  height: 100%;
+  background: transparent;
+}
+
+.imagePlane img {
+  object-fit: cover;
+}
+
+.approachPlane img {
+  object-position: 50% 52%;
+}
+
+.grovePlane {
+  z-index: 4;
+}
+
+.grovePlane img {
+  object-position: 48% 53%;
+}
+
+.horizonPlane {
+  z-index: 3;
+}
+
+.horizonPlane img {
+  object-position: 54% 52%;
+}
+
+.architectureFrame {
+  z-index: 5;
+  pointer-events: none;
+}
+
+.architectureFrame span {
+  position: absolute;
+  display: block;
+  background: #1d2924;
+  box-shadow: 0 10px 34px rgb(0 0 0 / 28%);
+}
+
+.architectureFrame span:first-child {
+  inset: 0 0 auto;
+  height: 9%;
+}
+
+.architectureFrame span:nth-child(2) {
+  inset: 0 auto 0 9%;
+  width: 4%;
+}
+
+.architectureFrame span:last-child {
+  inset: 0 10% 0 auto;
+  width: 3%;
+}
+
+.datum {
+  position: absolute;
+  z-index: 6;
+  left: 0;
+  height: 2px;
+  background: color-mix(in srgb, var(--p10-paper) 78%, var(--p10-sea));
+  box-shadow: 0 1px 7px rgb(0 0 0 / 24%);
+  transform-origin: left center;
+}
+
+.stageTopline,
+.stageCopy,
+.progressTrack {
+  position: absolute;
+  z-index: 8;
+}
+
+.engineControls {
+  position: absolute;
+  z-index: 9;
+  top: 82px;
+  left: var(--p10-gutter);
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  width: min(430px, calc(100% - (2 * var(--p10-gutter))));
+  color: var(--p10-ink);
+  border: 1px solid rgb(248 247 242 / 58%);
+  background: rgb(248 247 242 / 88%);
+  box-shadow: 0 12px 36px rgb(0 0 0 / 12%);
+  backdrop-filter: blur(12px);
+}
+
+.engineControls button {
+  display: grid;
+  min-height: 58px;
+  padding: 10px 14px;
+  color: inherit;
+  align-content: center;
+  border: 0;
+  border-right: 1px solid var(--p10-line);
+  background: transparent;
+  cursor: pointer;
+  font-size: 0.76rem;
+  font-weight: 600;
+  text-align: left;
+}
+
+.engineControls button:nth-child(2) {
+  border-right: 0;
+}
+
+.engineControls button[aria-pressed="true"] {
+  color: var(--p10-paper);
+  background: var(--p10-ink);
+}
+
+.engineControls small {
+  font-size: 0.58rem;
+  font-weight: 400;
+  letter-spacing: 0.04em;
+  text-transform: uppercase;
+}
+
+.engineControls p {
+  grid-column: 1 / -1;
+  margin: 0;
+  padding: 7px 12px;
+  border-top: 1px solid var(--p10-line);
+  font-size: 0.62rem;
+  line-height: 1.3;
+}
+
+.stageTopline {
+  inset: 24px var(--p10-gutter) auto;
+  display: flex;
+  justify-content: space-between;
+  gap: 24px;
+  padding-bottom: 14px;
+  color: var(--p10-paper);
+  border-bottom: 1px solid rgb(248 247 242 / 58%);
+  text-shadow: 0 1px 12px rgb(0 0 0 / 55%);
+}
+
+.stageTopline p {
+  margin: 0;
+  font-size: 0.66rem;
+  font-weight: 600;
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+}
+
+.stageTopline p:first-child span {
+  margin-right: 12px;
+}
+
+.stageCopy {
+  left: var(--p10-gutter);
+  bottom: clamp(54px, 9vh, 100px);
+  max-width: min(720px, calc(100% - (2 * var(--p10-gutter))));
+  text-shadow: 0 2px 24px rgb(0 0 0 / 28%);
+}
+
+.stageMode {
+  margin: 0 0 10px;
+  font-size: 0.7rem;
+  font-weight: 600;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+}
+
+.stageCopy h3 {
+  margin: 0;
+  font-family: var(--font-display);
+  font-size: clamp(2.7rem, 6.7vw, 7.4rem);
+  font-weight: 400;
+  line-height: 0.88;
+  letter-spacing: -0.05em;
+}
+
+.progressTrack {
+  inset: auto var(--p10-gutter) 24px;
+  height: 2px;
+  background: rgb(248 247 242 / 42%);
+}
+
+.progressTrack span {
+  display: block;
+  height: 100%;
+  background: var(--p10-paper);
+}
+
+.reducedPair {
+  display: grid;
+  grid-template-columns: minmax(280px, 0.65fr) minmax(0, 1.35fr);
+  min-height: 680px;
+}
+
+.reducedPlan {
+  display: flex;
+  flex-direction: column;
+  justify-content: flex-end;
+  padding: clamp(36px, 6vw, 88px);
+  background:
+    linear-gradient(120deg, transparent 45%, rgb(101 135 138 / 50%) 45% 47%, transparent 47%),
+    var(--p10-cloud);
+}
+
+.reducedPlan p,
+.reducedPlan h3,
+.reducedPlan span {
+  position: relative;
+}
+
+.reducedPlan p {
+  font-size: 0.7rem;
+  font-weight: 600;
+  text-transform: uppercase;
+}
+
+.reducedPlan h3 {
+  font-family: var(--font-display);
+  font-size: clamp(2.4rem, 5vw, 5rem);
+  font-weight: 400;
+  line-height: 0.94;
+}
+
+.reducedHorizon {
+  position: relative;
+  min-height: 680px;
+  margin: 0;
+}
+
+.reducedHorizon img {
+  object-fit: cover;
+}
+
+.reducedHorizon figcaption {
+  position: absolute;
+  inset: auto 24px 24px;
+  padding: 14px 18px;
+  color: var(--p10-paper);
+  background: rgb(22 55 47 / 86%);
+}
+
+.reducedExplanation {
+  width: min(calc(100% - (2 * var(--p10-gutter))), 740px);
+  margin: 36px auto 0;
+  text-align: center;
+}
+
+@media (max-width: 900px) {
+  .sectionHeader {
+    grid-template-columns: 1fr;
+  }
+
+  .stageRun {
+    height: 300vh;
+  }
+
+  .stage {
+    top: 124px;
+    height: calc(100svh - 124px);
+    min-height: 560px;
+  }
+
+  .engineControls {
+    left: 18px;
+    width: calc(50% - 27px);
+  }
+
+  .directControls {
+    right: 18px;
+    width: calc(50% - 27px);
+  }
+
+  .reducedPair {
+    grid-template-columns: 1fr;
+  }
+}
+
+@media (max-width: 560px) {
+  .stage {
+    top: 151px;
+    height: calc(100svh - 151px);
+  }
+
+  .engineControls {
+    top: 70px;
+    right: 18px;
+    width: calc(100% - 36px);
+  }
+
+  .directControls {
+    top: 166px;
+    right: 18px;
+    width: calc(100% - 36px);
+  }
+
+  .directControls button {
+    min-width: 0;
+    padding-inline: 12px;
+  }
+
+  .directControls small {
+    display: none;
+  }
+
+  .stageTopline {
+    inset-inline: 18px;
+  }
+
+  .stageTopline p:last-child {
+    display: none;
+  }
+
+  .stageCopy {
+    left: 18px;
+    max-width: calc(100% - 36px);
+  }
+
+  .stageCopy h3 {
+    font-size: clamp(2.8rem, 14vw, 5.2rem);
+  }
+
+  .progressTrack {
+    inset-inline: 18px;
+  }
+
+  .placeLabels span {
+    padding: 5px 7px;
+    font-size: 0.58rem;
+  }
+
+  .groveLabel,
+  .socialLabel {
+    display: none;
+  }
+}
+
+@media (forced-colors: active) {
+  .stage,
+  .planField,
+  .directControls {
+    color: CanvasText;
+    background: Canvas;
+  }
+
+  .imagePlane {
+    opacity: 0.22 !important;
+  }
+
+  .advancedLayer {
+    display: none;
+  }
+
+  .stageCopy,
+  .stageTopline {
+    color: CanvasText !important;
+    text-shadow: none;
+  }
+}

@@ -1,0 +1,674 @@
+.rhythm {
+  --rhythm-ink: var(--p10-ink, #14241f);
+  --rhythm-paper: var(--p10-paper, #f4f0e7);
+  --rhythm-cloud: var(--p10-cloud, #d9ddd8);
+  --rhythm-sea: var(--p10-sea, #9eb8b3);
+  --rhythm-clay: var(--p10-clay, #a85f45);
+  --rhythm-deep: var(--p10-moss, #10251f);
+  --rhythm-gutter: var(--p10-gutter, var(--page-gutter));
+  position: relative;
+  color: var(--rhythm-ink);
+  background: var(--rhythm-paper);
+}
+
+.phaseNavigation {
+  position: relative;
+  z-index: 3;
+  display: grid;
+  grid-template-columns: minmax(12rem, 0.7fr) minmax(0, 2.3fr);
+  gap: clamp(1.5rem, 5vw, 6rem);
+  width: min(calc(100% - (2 * var(--rhythm-gutter))), 1320px);
+  margin-inline: auto;
+  padding-block: clamp(2rem, 4vw, 4.5rem);
+  border-top: 1px solid color-mix(in srgb, var(--rhythm-ink) 38%, transparent);
+}
+
+.phaseNavigation > p {
+  margin: 0;
+  font-size: 0.75rem;
+  font-weight: 600;
+  letter-spacing: 0.12em;
+  line-height: 1.4;
+  text-transform: uppercase;
+}
+
+.phaseNavigation ol {
+  display: grid;
+  grid-template-columns: repeat(5, minmax(0, 1fr));
+  gap: 0;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.phaseNavigation li {
+  min-width: 0;
+}
+
+.phaseNavigation a {
+  display: grid;
+  min-height: 4.5rem;
+  padding: 0.65rem 0.8rem 0.75rem;
+  color: inherit;
+  border-top: 2px solid color-mix(in srgb, var(--rhythm-ink) 28%, transparent);
+  text-decoration: none;
+  transition: border-color 160ms ease, background-color 160ms ease;
+}
+
+.phaseNavigation a > span {
+  font-size: 0.68rem;
+  font-variant-numeric: tabular-nums;
+  letter-spacing: 0.1em;
+}
+
+.phaseNavigation a > strong {
+  align-self: end;
+  overflow-wrap: anywhere;
+  font-size: clamp(0.7rem, 0.85vw, 0.84rem);
+  font-weight: 600;
+  line-height: 1.15;
+}
+
+.phaseNavigation a:hover,
+.phaseNavigation a[aria-current="location"] {
+  border-color: var(--rhythm-clay);
+  background: color-mix(in srgb, var(--rhythm-clay) 10%, transparent);
+}
+
+.daylightDatum {
+  display: grid;
+  grid-template-columns: auto minmax(3rem, 1fr) auto;
+  align-items: center;
+  gap: 1rem;
+  width: min(calc(100% - (2 * var(--rhythm-gutter))), 1320px);
+  margin: 0 auto clamp(4rem, 8vw, 8rem);
+  color: color-mix(in srgb, var(--rhythm-ink) 70%, transparent);
+}
+
+.datumLabel {
+  font-size: 0.68rem;
+  font-weight: 600;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+}
+
+.datumLine {
+  height: 2px;
+  background: linear-gradient(90deg, #a8b9bd 0%, #e6d2aa 38%, #d1b37f 66%, #788b91 100%);
+}
+
+.phaseSequence {
+  position: relative;
+}
+
+.phase {
+  position: relative;
+  isolation: isolate;
+  scroll-margin-top: 1.5rem;
+  min-width: 0;
+  overflow: clip;
+}
+
+.phaseHeader {
+  min-width: 0;
+}
+
+.phaseHeader h2 {
+  max-width: 13ch;
+  margin: 0;
+  font-family: var(--font-body);
+  font-size: clamp(2.5rem, 6.4vw, 7.4rem);
+  font-weight: 450;
+  letter-spacing: -0.065em;
+  line-height: 0.91;
+}
+
+.phaseHeader > p:last-child {
+  max-width: 34rem;
+  margin: clamp(1.25rem, 3vw, 2.5rem) 0 0;
+  font-size: clamp(1rem, 1.35vw, 1.24rem);
+  line-height: 1.55;
+}
+
+.phaseMarker {
+  display: flex;
+  gap: 0.75rem;
+  margin: 0 0 clamp(1.5rem, 3vw, 3rem);
+  font-size: 0.72rem;
+  font-weight: 650;
+  letter-spacing: 0.14em;
+  line-height: 1.4;
+  text-transform: uppercase;
+}
+
+.phaseMarker span {
+  font-variant-numeric: tabular-nums;
+}
+
+.phaseMedia {
+  position: relative;
+  min-width: 0;
+  margin: 0;
+  overflow: hidden;
+  background: #b6bbb7;
+}
+
+.phaseMedia img {
+  object-fit: cover;
+}
+
+.phaseMedia figcaption {
+  position: absolute;
+  right: 1rem;
+  bottom: 1rem;
+  max-width: min(27rem, calc(100% - 2rem));
+  padding: 0.45rem 0.65rem;
+  color: #fffdf8;
+  background: rgb(10 25 20 / 78%);
+  font-size: 0.67rem;
+  line-height: 1.35;
+}
+
+.experienceList {
+  min-width: 0;
+}
+
+.experience {
+  display: grid;
+  grid-template-columns: 2.5rem minmax(0, 1.5fr) minmax(12rem, 0.8fr);
+  gap: clamp(1rem, 3vw, 3rem);
+  padding-block: clamp(1.5rem, 3vw, 2.75rem);
+  border-top: 1px solid currentColor;
+}
+
+.experienceNumber,
+.experienceMeta,
+.experienceCopy > p,
+.condition p {
+  margin: 0;
+}
+
+.experienceNumber {
+  padding-top: 0.25rem;
+  font-size: 0.68rem;
+  font-variant-numeric: tabular-nums;
+  letter-spacing: 0.1em;
+}
+
+.experienceMeta {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.5rem 1rem;
+  margin-bottom: 0.7rem;
+  font-size: 0.72rem;
+  font-weight: 600;
+  letter-spacing: 0.09em;
+  line-height: 1.4;
+  text-transform: uppercase;
+}
+
+.experienceCopy h3 {
+  max-width: 18ch;
+  margin: 0 0 0.75rem;
+  font-family: var(--font-body);
+  font-size: clamp(1.6rem, 2.5vw, 2.85rem);
+  font-weight: 500;
+  letter-spacing: -0.045em;
+  line-height: 1;
+}
+
+.experienceCopy > p:last-child,
+.condition p:last-child {
+  max-width: 42rem;
+  line-height: 1.55;
+}
+
+.condition > p:first-child {
+  margin-bottom: 0.55rem;
+  font-size: 0.69rem;
+  font-weight: 650;
+  letter-spacing: 0.12em;
+  line-height: 1.4;
+  text-transform: uppercase;
+}
+
+.firstLight {
+  display: grid;
+  grid-template-columns: minmax(18rem, 0.75fr) minmax(0, 1.55fr);
+  grid-template-rows: auto 1fr;
+  gap: 0 clamp(2rem, 6vw, 7rem);
+  min-height: 100svh;
+  padding: clamp(4rem, 8vw, 8rem) max(var(--rhythm-gutter), calc((100vw - 1320px) / 2));
+  color: #eef1ec;
+  background: #13282a;
+}
+
+.firstLight .phaseHeader {
+  position: relative;
+  z-index: 2;
+  grid-column: 1;
+  grid-row: 1;
+  align-self: start;
+}
+
+.firstLight .phaseHeader h2 {
+  font-size: clamp(3rem, 6.2vw, 6.8rem);
+}
+
+.firstLight .phaseMedia {
+  grid-column: 2;
+  grid-row: 1 / span 2;
+  min-height: min(72rem, 82svh);
+  clip-path: none;
+}
+
+.firstLight .phaseMedia img {
+  object-position: 58% 50%;
+}
+
+.firstLight .experienceList {
+  z-index: 2;
+  grid-column: 1;
+  grid-row: 2;
+  align-self: end;
+  margin-top: 4rem;
+}
+
+.firstLight .experience {
+  grid-template-columns: 2.5rem 1fr;
+}
+
+.firstLight .condition {
+  grid-column: 2;
+}
+
+.morning {
+  display: grid;
+  grid-template-columns: minmax(0, 1.25fr) minmax(18rem, 0.75fr);
+  grid-template-rows: auto auto;
+  gap: clamp(2rem, 6vw, 7rem);
+  padding: clamp(6rem, 12vw, 12rem) max(var(--rhythm-gutter), calc((100vw - 1240px) / 2));
+  background: #d7ddd9;
+}
+
+.morning .phaseHeader {
+  grid-column: 1;
+  align-self: center;
+}
+
+.morning .phaseMedia {
+  grid-column: 2;
+  grid-row: 1 / span 2;
+  min-height: 42rem;
+  border-radius: 50% 50% 4px 4px / 24% 24% 4px 4px;
+}
+
+.morning .phaseMedia img {
+  object-position: 42% 50%;
+}
+
+.morning .experienceList {
+  grid-column: 1;
+}
+
+.openDay {
+  display: grid;
+  grid-template-columns: minmax(0, 0.75fr) minmax(0, 1.6fr);
+  gap: clamp(2rem, 5vw, 6rem);
+  padding: clamp(5rem, 9vw, 9rem) max(var(--rhythm-gutter), calc((100vw - 1320px) / 2));
+  background: #ece5d5;
+}
+
+.openDay .phaseHeader {
+  grid-column: 1;
+  align-self: end;
+  padding-bottom: clamp(2rem, 5vw, 5rem);
+}
+
+.openDay .phaseHeader h2 {
+  font-size: clamp(2.8rem, 5.2vw, 5.8rem);
+}
+
+.openDay .phaseMedia {
+  grid-column: 2;
+  min-height: clamp(25rem, 58vw, 47rem);
+  clip-path: inset(0 6% 0 0);
+}
+
+.openDay .phaseMedia img {
+  object-position: 58% 50%;
+}
+
+.openDay .experienceList {
+  grid-column: 1 / -1;
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: clamp(2rem, 5vw, 6rem);
+}
+
+.openDay .experience {
+  grid-template-columns: 2.5rem minmax(0, 1fr);
+}
+
+.openDay .condition {
+  grid-column: 2;
+}
+
+.shelteredInterval {
+  display: grid;
+  grid-template-columns: minmax(17rem, 0.72fr) minmax(0, 1.28fr);
+  grid-template-rows: auto 1fr;
+  gap: 0 clamp(2rem, 7vw, 8rem);
+  min-height: 90svh;
+  padding: clamp(6rem, 10vw, 10rem) max(var(--rhythm-gutter), calc((100vw - 1180px) / 2));
+  color: #f6efe5;
+  background: #56382d;
+}
+
+.shelteredInterval .phaseMedia {
+  grid-column: 1;
+  grid-row: 1 / span 2;
+  min-height: min(64rem, 82svh);
+  align-self: center;
+}
+
+.shelteredInterval .phaseHeader,
+.shelteredInterval .experienceList {
+  grid-column: 2;
+}
+
+.shelteredInterval .phaseHeader {
+  align-self: end;
+  padding-top: 2rem;
+}
+
+.shelteredInterval .experienceList {
+  align-self: start;
+  margin-top: clamp(3rem, 7vw, 7rem);
+}
+
+.shelteredInterval .experience {
+  grid-template-columns: 2.5rem minmax(0, 1fr);
+}
+
+.shelteredInterval .condition {
+  grid-column: 2;
+}
+
+.leaveItOpen {
+  display: grid;
+  grid-template-columns: minmax(0, 1.5fr) minmax(18rem, 0.7fr);
+  grid-template-rows: auto 1fr;
+  gap: clamp(2rem, 5vw, 6rem);
+  min-height: 100svh;
+  padding: clamp(5rem, 9vw, 9rem) max(var(--rhythm-gutter), calc((100vw - 1320px) / 2));
+  background: #c8d3d1;
+}
+
+.leaveItOpen .phaseMedia {
+  grid-column: 1;
+  grid-row: 1 / span 2;
+  min-height: 76svh;
+  clip-path: none;
+}
+
+.leaveItOpen .phaseMedia img {
+  object-position: 65% 50%;
+}
+
+.leaveItOpen .phaseHeader,
+.leaveItOpen .experienceList {
+  grid-column: 2;
+}
+
+.leaveItOpen .phaseHeader {
+  align-self: start;
+}
+
+.leaveItOpen .phaseHeader h2 {
+  font-size: clamp(2.7rem, 4.8vw, 5.4rem);
+}
+
+.leaveItOpen .experienceList {
+  align-self: end;
+}
+
+.leaveItOpen .experience {
+  grid-template-columns: 2.5rem 1fr;
+}
+
+.leaveItOpen .condition {
+  grid-column: 2;
+}
+
+@media (max-width: 980px) {
+  .phaseNavigation {
+    grid-template-columns: 1fr;
+    gap: 1rem;
+  }
+
+  .firstLight,
+  .morning,
+  .openDay,
+  .shelteredInterval,
+  .leaveItOpen {
+    gap: 2rem;
+  }
+
+  .experience {
+    grid-template-columns: 2rem minmax(0, 1fr);
+  }
+
+  .condition {
+    grid-column: 2;
+  }
+}
+
+@media (max-width: 760px) {
+  .phaseNavigation {
+    padding-block: 1.5rem 2.5rem;
+  }
+
+  .phaseNavigation ol {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 0.5rem;
+  }
+
+  .phaseNavigation li:last-child {
+    grid-column: 1 / -1;
+  }
+
+  .phaseNavigation a {
+    min-height: 3rem;
+    border: 1px solid color-mix(in srgb, var(--rhythm-ink) 32%, transparent);
+  }
+
+  .phaseNavigation a[aria-current="location"] {
+    border-color: var(--rhythm-clay);
+  }
+
+  .daylightDatum {
+    grid-template-columns: auto 2px;
+    grid-template-rows: auto minmax(3rem, 10vw) auto;
+    justify-content: start;
+    width: min(calc(100% - (2 * var(--rhythm-gutter))), 30rem);
+    margin-bottom: 0;
+    padding-left: 0.75rem;
+  }
+
+  .datumLabel {
+    grid-column: 1;
+  }
+
+  .datumLine {
+    grid-column: 2;
+    grid-row: 1 / -1;
+    width: 2px;
+    height: 100%;
+    background: linear-gradient(180deg, #a8b9bd 0%, #e6d2aa 42%, #788b91 100%);
+  }
+
+  .phase {
+    display: grid;
+    grid-template-columns: 1.25rem minmax(0, 1fr);
+    grid-template-rows: auto auto auto;
+    min-height: 0;
+    padding: clamp(4.5rem, 18vw, 7rem) var(--rhythm-gutter);
+    color: inherit;
+  }
+
+  .phase::before {
+    grid-column: 1;
+    grid-row: 1 / -1;
+    width: 2px;
+    height: 100%;
+    margin-inline: auto;
+    content: "";
+    background: currentColor;
+    opacity: 0.32;
+  }
+
+  .phase::after {
+    position: absolute;
+    top: clamp(4.5rem, 18vw, 7rem);
+    left: calc(var(--rhythm-gutter) + 0.3rem);
+    width: 0.65rem;
+    height: 0.65rem;
+    content: "";
+    border: 2px solid currentColor;
+    border-radius: 50%;
+    background: Canvas;
+  }
+
+  .phaseHeader,
+  .phaseMedia,
+  .experienceList,
+  .firstLight .phaseHeader,
+  .firstLight .phaseMedia,
+  .firstLight .experienceList,
+  .morning .phaseHeader,
+  .morning .phaseMedia,
+  .morning .experienceList,
+  .openDay .phaseHeader,
+  .openDay .phaseMedia,
+  .openDay .experienceList,
+  .shelteredInterval .phaseHeader,
+  .shelteredInterval .phaseMedia,
+  .shelteredInterval .experienceList,
+  .leaveItOpen .phaseHeader,
+  .leaveItOpen .phaseMedia,
+  .leaveItOpen .experienceList {
+    grid-column: 2;
+    grid-row: auto;
+    width: 100%;
+  }
+
+  .phaseHeader h2,
+  .firstLight .phaseHeader h2,
+  .openDay .phaseHeader h2,
+  .leaveItOpen .phaseHeader h2 {
+    max-width: 11ch;
+    font-size: clamp(2.65rem, 15vw, 4.8rem);
+  }
+
+  .phaseMedia,
+  .firstLight .phaseMedia,
+  .morning .phaseMedia,
+  .openDay .phaseMedia,
+  .shelteredInterval .phaseMedia,
+  .leaveItOpen .phaseMedia {
+    min-height: 0;
+    max-height: none;
+    margin-top: 2.5rem;
+    aspect-ratio: 4 / 5;
+    clip-path: none;
+    border-radius: 0;
+  }
+
+  .firstLight .phaseMedia {
+    aspect-ratio: 3 / 4;
+  }
+
+  .openDay .phaseMedia {
+    aspect-ratio: 5 / 4;
+  }
+
+  .shelteredInterval .phaseMedia {
+    aspect-ratio: 4 / 5;
+  }
+
+  .leaveItOpen .phaseMedia {
+    aspect-ratio: 3 / 4;
+  }
+
+  .experienceList,
+  .firstLight .experienceList,
+  .shelteredInterval .experienceList {
+    margin-top: 2.5rem;
+  }
+
+  .openDay .experienceList {
+    display: block;
+  }
+
+  .experience {
+    grid-template-columns: 1.7rem minmax(0, 1fr);
+    gap: 0.9rem;
+  }
+
+  .condition {
+    grid-column: 2;
+  }
+
+  .phaseMedia figcaption {
+    position: static;
+    max-width: none;
+    color: inherit;
+    background: color-mix(in srgb, currentColor 8%, transparent);
+  }
+}
+
+@media (max-width: 390px) {
+  .phaseNavigation a {
+    padding-inline: 0.65rem;
+  }
+
+  .phase {
+    grid-template-columns: 1rem minmax(0, 1fr);
+    column-gap: 0.9rem;
+  }
+
+  .phase::after {
+    left: calc(var(--rhythm-gutter) + 0.16rem);
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .phaseNavigation a {
+    transition: none;
+  }
+}
+
+@media (forced-colors: active) {
+  .rhythm,
+  .firstLight,
+  .morning,
+  .openDay,
+  .shelteredInterval,
+  .leaveItOpen {
+    color: CanvasText;
+    background: Canvas;
+  }
+
+  .phaseMedia {
+    border: 1px solid CanvasText;
+  }
+
+  .phaseNavigation a[aria-current="location"] {
+    border: 2px solid Highlight;
+  }
+
+  .phase::after {
+    background: Canvas;
+  }
+}

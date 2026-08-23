@@ -1,0 +1,187 @@
+.page {
+  background: var(--p10-shell);
+}
+
+.arrival {
+  width: min(calc(100% - (2 * var(--p10-gutter))), var(--p10-max));
+  margin-inline: auto;
+  padding: clamp(64px, 9vw, 132px) 0 clamp(56px, 8vw, 112px);
+}
+
+.modeLine {
+  display: flex;
+  gap: 12px;
+  align-items: center;
+  margin-bottom: clamp(36px, 7vw, 90px);
+  font-size: 0.7rem;
+  font-weight: 600;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+}
+
+.arrivalGrid {
+  display: grid;
+  grid-template-columns: minmax(0, 1.45fr) minmax(300px, 0.55fr);
+  gap: clamp(48px, 8vw, 128px);
+  align-items: end;
+}
+
+.category,
+.linear header > p,
+.release > div > p {
+  margin: 0 0 20px;
+  font-size: 0.7rem;
+  font-weight: 600;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+}
+
+.arrival h1 {
+  max-width: 1050px;
+  margin: 0;
+  font-family: var(--font-body);
+  font-size: clamp(3.7rem, 8.3vw, 8.7rem);
+  font-weight: 600;
+  line-height: 0.86;
+  letter-spacing: -0.065em;
+}
+
+.arrivalCopy {
+  display: grid;
+  gap: 28px;
+  max-width: 520px;
+}
+
+.arrivalCopy p {
+  margin: 0;
+}
+
+.arrivalCopy > p:first-child {
+  font-size: clamp(1.04rem, 1.4vw, 1.24rem);
+}
+
+.boundary {
+  padding-top: 22px;
+  color: color-mix(in srgb, var(--p10-ink) 72%, transparent);
+  border-top: 1px solid var(--p10-line);
+  font-size: 0.74rem;
+}
+
+.linear {
+  display: grid;
+  grid-template-columns: minmax(260px, 0.48fr) minmax(0, 1fr);
+  gap: clamp(56px, 9vw, 148px);
+  padding: clamp(84px, 11vw, 172px) var(--p10-gutter);
+  color: var(--p10-paper);
+  background: var(--p10-moss);
+}
+
+.linear header {
+  max-width: 470px;
+}
+
+.linear h2,
+.release h2 {
+  margin: 0 0 28px;
+  font-family: var(--font-display);
+  font-size: clamp(2.8rem, 6vw, 6.3rem);
+  font-weight: 400;
+  line-height: 0.94;
+  letter-spacing: -0.045em;
+}
+
+.linear header > span {
+  display: block;
+  color: #d9e1dd;
+}
+
+.linear ol {
+  margin: 0;
+  padding: 0;
+  border-top: 1px solid rgb(248 247 242 / 34%);
+  list-style: none;
+}
+
+.linear li {
+  display: grid;
+  grid-template-columns: minmax(170px, 0.38fr) 1fr;
+  gap: 24px;
+  padding: 22px 0;
+  border-bottom: 1px solid rgb(248 247 242 / 26%);
+}
+
+.linear li strong {
+  font-size: 0.82rem;
+  letter-spacing: 0.03em;
+}
+
+.linear li span {
+  color: #d9e1dd;
+}
+
+.release {
+  display: grid;
+  grid-template-columns: minmax(0, 1.1fr) minmax(300px, 0.6fr);
+  gap: clamp(56px, 10vw, 160px);
+  align-items: end;
+  padding: clamp(92px, 12vw, 190px) var(--p10-gutter);
+  background: var(--p10-paper);
+}
+
+.release > div:last-child {
+  max-width: 560px;
+}
+
+.release nav {
+  display: grid;
+  margin-top: 36px;
+  border-top: 1px solid var(--p10-line);
+}
+
+.release a {
+  display: flex;
+  min-height: 54px;
+  color: inherit;
+  align-items: center;
+  justify-content: space-between;
+  border-bottom: 1px solid var(--p10-line);
+  text-decoration: none;
+}
+
+.release a::after {
+  content: "↗";
+}
+
+@media (max-width: 900px) {
+  .arrivalGrid,
+  .linear,
+  .release {
+    grid-template-columns: 1fr;
+  }
+
+  .arrivalCopy {
+    max-width: 680px;
+  }
+}
+
+@media (max-width: 560px) {
+  .arrival {
+    padding-top: 52px;
+  }
+
+  .arrival h1 {
+    font-size: clamp(3.25rem, 16vw, 5.4rem);
+  }
+
+  .linear li {
+    grid-template-columns: 1fr;
+    gap: 8px;
+  }
+}
+
+@media (forced-colors: active) {
+  .linear {
+    color: CanvasText;
+    background: Canvas;
+  }
+}

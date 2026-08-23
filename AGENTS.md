@@ -79,3 +79,13 @@ If a new request appears to conflict with the constitution or an approved decisi
 2. Explain its practical effect.
 3. Determine whether the newest instruction clearly and intentionally overrides the earlier rule.
 4. Ask only when the conflict materially affects branding, scope, architecture, privacy, cost, claims, or a hard-to-reverse decision.
+
+<!-- BEGIN:nextjs-agent-rules -->
+
+# This is NOT the Next.js you know
+
+This version has breaking changes — APIs, conventions, and file structure may all differ from your training data. Read the relevant guide in `node_modules/next/dist/docs/` (resolved from this file's directory; in monorepos the `next` package may not be visible from the repo root) before writing any code. Heed deprecation notices.
+
+This block is written and re-added by `next dev` — verify at `node_modules/next/dist/server/lib/generate-agent-files.js`. Removing it from a diff only re-creates the uncommitted change; committing it with your work keeps the tree clean.
+
+<!-- END:nextjs-agent-rules -->
