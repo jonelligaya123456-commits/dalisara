@@ -1,0 +1,126 @@
+.t3 {
+  --neutral-media: #a19b8b;
+  background: #202420;
+  color: #f6f0df;
+}
+
+.t3-field { z-index: 1; }
+.t3-field img { filter: saturate(.72) contrast(1.08) brightness(.74); }
+.t3-field.land { right:auto; width:42%; clip-path:polygon(0 0,100% 0,76% 100%,0 100%); }
+.t3-field.land img { object-position:48% center; }
+.t3-field.architecture { left:30%; width:46%; clip-path:polygon(22% 0,100% 0,78% 100%,0 100%); z-index:2; }
+.t3-field.architecture img { object-position:54% center; filter: saturate(.48) brightness(.7); }
+.t3-field.water { left:64%; width:36%; clip-path:polygon(25% 0,100% 0,100% 100%,0 100%); z-index:3; }
+.t3-field.water img { object-position:72% center; filter:saturate(.58) brightness(.83); }
+.t3-color-field { position:absolute; z-index:4; inset:0; background:linear-gradient(90deg,rgba(126,64,43,.38) 0 33%,rgba(192,181,151,.08) 33% 67%,rgba(27,111,121,.26) 67%); mix-blend-mode:color; }
+.t3.state-2 .t3-field.land { width:57%; }
+.t3.state-2 .t3-field.architecture { left:43%; width:37%; }
+.t3.state-2 .t3-field.water { left:72%; width:28%; }
+.t3.state-3 .t3-field.land { width:31%; }
+.t3.state-3 .t3-field.architecture { left:20%; width:62%; }
+.t3.state-3 .t3-field.water { left:72%; width:28%; }
+.t3.state-4 .t3-field.land { width:28%; }
+.t3.state-4 .t3-field.architecture { left:19%; width:38%; }
+.t3.state-4 .t3-field.water { left:47%; width:53%; }
+
+.t3-nav { position:absolute; z-index:20; top:0; left:0; right:0; height:90px; display:grid; grid-template-columns:1fr auto 1fr; align-items:center; padding:0 34px; border-bottom:1px solid rgba(246,240,223,.45); background:rgba(22,27,24,.32); }
+.t3-wordmark { font-size:17px; font-weight:760; letter-spacing:.18em; }
+.t3-nav nav { display:grid; grid-template-columns:repeat(3,auto); gap:8px; }
+.t3-nav nav a { padding:12px 18px; border:1px solid transparent; font-size:11px; font-weight:700; letter-spacing:.12em; }
+.t3-nav nav a.active { border-color:currentColor; }
+.t3-book { justify-self:end; font-size:10px; font-weight:700; letter-spacing:.1em; }
+
+.t3-arrival-title { position:absolute; z-index:10; left:4%; right:4%; top:19%; }
+.t3-arrival-title > p { margin:0 0 18px; font-size:12px; font-weight:650; letter-spacing:.16em; text-transform:uppercase; }
+.t3-arrival-title h1 { margin:0; display:grid; line-height:.77; }
+.t3-arrival-title h1 span { font-size:clamp(86px,10.5vw,152px); font-weight:760; letter-spacing:-.07em; mix-blend-mode:screen; }
+.t3-arrival-title h1 span:nth-child(2) { margin-left:19%; color:#e0d4b7; }
+.t3-arrival-title h1 span:nth-child(3) { margin-left:48%; color:#a9d9d8; }
+.t3-intro { position:absolute; z-index:10; left:4%; bottom:54px; width:320px; margin:0; font-family:"Dalisara Newsreader",serif; font-size:18px; line-height:1.3; }
+.t3-enter { position:absolute; z-index:10; right:4%; bottom:54px; font-size:11px; font-weight:700; letter-spacing:.12em; text-transform:uppercase; }
+.t3-enter span { margin-left:18px; }
+
+.t3.discovery { background:#2b3633; }
+.t3-discovery-field { top:90px; bottom:0; height:auto; }
+.t3-discovery-field.land { right:auto; width:34%; clip-path:polygon(0 0,100% 0,76% 100%,0 100%); }
+.t3-discovery-field.architecture { left:25%; width:47%; clip-path:polygon(18% 0,100% 0,78% 100%,0 100%); z-index:2; }
+.t3-discovery-field.water { left:63%; width:37%; clip-path:polygon(23% 0,100% 0,100% 100%,0 100%); z-index:3; }
+.t3-discovery-field img { filter:brightness(.35) saturate(.45); }
+.t3-discovery-head { position:absolute; z-index:8; left:3%; top:132px; }
+.t3-discovery-head .ui-mark { margin:0 0 14px; font-size:9px; }
+.t3-discovery-head h1 { margin:0; font-size:56px; font-weight:720; line-height:.84; letter-spacing:-.06em; text-transform:uppercase; }
+.t3-stay-matrix { position:absolute; z-index:9; left:41%; right:3%; top:136px; display:grid; }
+.t3-stay-matrix a { display:grid; grid-template-columns:48px 1fr auto; align-items:center; min-height:74px; border-top:1px solid rgba(246,240,223,.38); color:rgba(246,240,223,.58); }
+.t3-stay-matrix a.active { color:#fff9e9; background:linear-gradient(90deg,rgba(174,85,54,.22),rgba(47,139,144,.2)); }
+.t3-stay-matrix b { font-size:11px; }
+.t3-stay-matrix span { font-size:21px; font-weight:680; letter-spacing:-.03em; }
+.t3-stay-matrix small { font-size:8px; letter-spacing:.1em; }
+.t3-selected-facts { position:absolute; z-index:9; left:3%; right:3%; bottom:32px; display:grid; grid-template-columns:1.4fr repeat(3,1fr) auto; align-items:center; gap:18px; padding:18px 0; border-top:1px solid rgba(246,240,223,.55); border-bottom:1px solid rgba(246,240,223,.55); }
+.t3-selected-facts strong { font-size:14px; }
+.t3-selected-facts span { font-size:11px; }
+.t3-selected-facts a { padding:11px 14px; border:1px solid currentColor; font-size:9px; letter-spacing:.1em; text-transform:uppercase; }
+
+.t3-shore-land { z-index:1; width:38%; right:auto; clip-path:polygon(0 0,100% 0,73% 100%,0 100%); }
+.t3-shore-architecture { z-index:2; left:27%; width:53%; clip-path:polygon(18% 0,100% 0,76% 100%,0 100%); }
+.t3-shore-water { z-index:3; left:67%; width:33%; clip-path:polygon(28% 0,100% 0,100% 100%,0 100%); }
+.t3-shore-land img { object-position:55%; filter:brightness(.45) saturate(.55); }
+.t3-shore-architecture img { object-position:52%; filter:brightness(.68) saturate(.56); }
+.t3-shore-water img { object-position:72%; filter:brightness(.78) saturate(.6); }
+.t3-shore-title { position:absolute; z-index:10; left:4%; top:25%; }
+.t3-shore-title p { margin:0 0 18px; font-size:10px; letter-spacing:.12em; }
+.t3-shore-title p strong { color:#f0d5a8; }
+.t3-shore-title h1 { margin:0; font-size:82px; font-weight:760; line-height:.82; letter-spacing:-.07em; }
+.t3-shore-data { position:absolute; z-index:11; right:3%; bottom:34px; width:58%; display:grid; grid-template-columns:repeat(4,1fr) auto; border-top:1px solid rgba(246,240,223,.55); }
+.t3-shore-data p { margin:0; padding:16px 12px 0; display:grid; border-left:1px solid rgba(246,240,223,.25); }
+.t3-shore-data b { font-size:26px; line-height:1; }
+.t3-shore-data span { margin-top:7px; font-size:8px; text-transform:uppercase; letter-spacing:.09em; }
+.t3-shore-data a { align-self:end; padding:13px 15px; border:1px solid currentColor; font-size:9px; letter-spacing:.08em; text-transform:uppercase; }
+
+.t3.mobile .t3-nav { height:78px; grid-template-columns:1fr auto; padding:0 14px; }
+.t3.mobile .t3-wordmark { font-size:12px; }
+.t3.mobile .t3-nav nav { position:absolute; top:78px; left:0; right:0; grid-template-columns:repeat(3,1fr); gap:0; background:#242a25; }
+.t3.mobile .t3-nav nav a { padding:12px 5px; text-align:center; border-right:1px solid rgba(246,240,223,.25); font-size:8px; }
+.t3.mobile .t3-book { font-size:8px; }
+.t3.mobile .t3-field.land { width:100%; height:46%; clip-path:polygon(0 0,100% 0,100% 76%,0 100%); }
+.t3.mobile .t3-field.architecture { left:0; top:31%; width:100%; height:42%; clip-path:polygon(0 18%,100% 0,100% 78%,0 100%); }
+.t3.mobile .t3-field.water { left:0; top:61%; width:100%; height:39%; clip-path:polygon(0 18%,100% 0,100% 100%,0 100%); }
+.t3.mobile.state-2 .t3-field.land { width:100%; height:58%; }
+.t3.mobile.state-2 .t3-field.architecture { left:0; top:48%; width:100%; height:31%; }
+.t3.mobile.state-2 .t3-field.water { left:0; top:71%; width:100%; height:29%; }
+.t3.mobile.state-3 .t3-field.land { width:100%; height:34%; }
+.t3.mobile.state-3 .t3-field.architecture { left:0; top:24%; width:100%; height:57%; }
+.t3.mobile.state-3 .t3-field.water { left:0; top:72%; width:100%; height:28%; }
+.t3.mobile.state-4 .t3-field.land { width:100%; height:29%; }
+.t3.mobile.state-4 .t3-field.architecture { left:0; top:20%; width:100%; height:34%; }
+.t3.mobile.state-4 .t3-field.water { left:0; top:44%; width:100%; height:56%; }
+.t3.mobile .t3-arrival-title { left:14px; right:14px; top:155px; }
+.t3.mobile .t3-arrival-title > p { font-size:8px; }
+.t3.mobile .t3-arrival-title h1 span { font-size:51px; line-height:.82; }
+.t3.mobile .t3-arrival-title h1 span:nth-child(2) { margin-left:4%; }
+.t3.mobile .t3-arrival-title h1 span:nth-child(3) { margin-left:22%; }
+.t3.mobile .t3-intro { left:14px; bottom:46px; width:220px; font-size:13px; }
+.t3.mobile .t3-enter { right:14px; bottom:18px; font-size:8px; }
+.t3.mobile .t3-discovery-field { top:115px; }
+.t3.mobile .t3-discovery-field.land { width:42%; height:auto; clip-path:polygon(0 0,100% 0,74% 100%,0 100%); }
+.t3.mobile .t3-discovery-field.architecture { left:29%; top:115px; width:49%; height:auto; clip-path:polygon(22% 0,100% 0,78% 100%,0 100%); }
+.t3.mobile .t3-discovery-field.water { left:66%; top:115px; width:34%; height:auto; clip-path:polygon(28% 0,100% 0,100% 100%,0 100%); }
+.t3.mobile .t3-discovery-head { left:14px; top:144px; }
+.t3.mobile .t3-discovery-head h1 { font-size:34px; }
+.t3.mobile .t3-stay-matrix { left:12px; right:12px; top:352px; background:rgba(27,34,31,.72); }
+.t3.mobile .t3-stay-matrix a { grid-template-columns:28px 1fr; min-height:49px; padding:0 7px; }
+.t3.mobile .t3-stay-matrix a:nth-child(n+4) { display:none; }
+.t3.mobile .t3-stay-matrix span { font-size:14px; }
+.t3.mobile .t3-stay-matrix small { grid-column:2; margin-top:-12px; font-size:6px; }
+.t3.mobile .t3-selected-facts { left:12px; right:12px; bottom:18px; grid-template-columns:1fr 1fr; gap:8px; padding:10px 0; }
+.t3.mobile .t3-selected-facts span:nth-of-type(n+2) { display:none; }
+.t3.mobile .t3-selected-facts a { justify-self:end; }
+.t3.mobile .t3-shore-land { width:100%; height:42%; clip-path:polygon(0 0,100% 0,100% 72%,0 100%); }
+.t3.mobile .t3-shore-architecture { left:0; top:29%; width:100%; height:47%; clip-path:polygon(0 18%,100% 0,100% 80%,0 100%); }
+.t3.mobile .t3-shore-water { left:0; top:65%; width:100%; height:35%; clip-path:polygon(0 18%,100% 0,100% 100%,0 100%); }
+.t3.mobile .t3-shore-title { left:14px; top:153px; }
+.t3.mobile .t3-shore-title h1 { font-size:49px; }
+.t3.mobile .t3-shore-data { left:12px; right:12px; bottom:16px; width:auto; grid-template-columns:repeat(3,1fr); background:rgba(24,31,28,.76); }
+.t3.mobile .t3-shore-data p:nth-child(4) { display:none; }
+.t3.mobile .t3-shore-data b { font-size:18px; }
+.t3.mobile .t3-shore-data span { font-size:6px; }
+.t3.mobile .t3-shore-data a { grid-column:1/4; justify-self:end; margin-top:10px; }

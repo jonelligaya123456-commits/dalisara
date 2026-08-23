@@ -1,0 +1,143 @@
+@font-face {
+  font-family: "Dalisara Manrope";
+  src: url("/app/fonts/manrope-latin.woff2") format("woff2");
+  font-display: swap;
+}
+
+@font-face {
+  font-family: "Dalisara Newsreader";
+  src: url("/app/fonts/newsreader-latin.woff2") format("woff2");
+  font-display: swap;
+}
+
+:root {
+  color-scheme: dark;
+  font-family: "Dalisara Manrope", Arial, sans-serif;
+  font-synthesis: none;
+}
+
+* {
+  box-sizing: border-box;
+}
+
+html,
+body,
+#app,
+.frame {
+  width: 100%;
+  height: 100%;
+  margin: 0;
+  overflow: hidden;
+}
+
+body {
+  background: #0b0f0e;
+}
+
+a,
+button {
+  color: inherit;
+  font: inherit;
+}
+
+a {
+  text-decoration: none;
+}
+
+button {
+  border: 0;
+}
+
+.frame {
+  position: relative;
+  isolation: isolate;
+}
+
+.media,
+.media-image {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+}
+
+.media {
+  overflow: hidden;
+}
+
+.media-image {
+  object-fit: cover;
+}
+
+.ui-mark {
+  letter-spacing: .24em;
+  text-transform: uppercase;
+}
+
+.frame .book-action {
+  display: inline-flex;
+  min-height: 44px;
+  align-items: center;
+  justify-content: center;
+  gap: 12px;
+  padding: 0 20px;
+  border: 1px solid currentColor;
+  letter-spacing: .08em;
+  text-transform: uppercase;
+}
+
+.frame .book-action::after {
+  content: "↗";
+  font-size: 1.15em;
+}
+
+.variant-mute .marketing-copy,
+.variant-mute .marketing-copy * {
+  color: transparent !important;
+  text-shadow: none !important;
+}
+
+.variant-mute .marketing-copy::selection {
+  color: transparent;
+}
+
+.variant-neutral .media-image {
+  opacity: 0 !important;
+}
+
+.variant-neutral .media {
+  background:
+    linear-gradient(128deg, rgba(255,255,255,.06), transparent 45%),
+    var(--neutral-media, #7b817c);
+}
+
+.variant-structure .media-image {
+  opacity: 0 !important;
+}
+
+.variant-structure .media {
+  background: transparent !important;
+  border: 1px solid currentColor;
+  opacity: .5;
+}
+
+.variant-structure .decorative-fill {
+  opacity: .08 !important;
+}
+
+.frame.mobile .desktop-only,
+.frame.desktop .mobile-only {
+  display: none !important;
+}
+
+.screen-reader-copy {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  padding: 0;
+  margin: -1px;
+  overflow: hidden;
+  clip: rect(0, 0, 0, 0);
+  white-space: nowrap;
+  border: 0;
+}
