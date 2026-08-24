@@ -4,6 +4,7 @@ import { accommodations, formatPeso, getAccommodation } from "@/content/accommod
 import { MediaFrame } from "@/components/MediaFrame";
 import { Eyebrow, FactList, TextLink } from "@/components/Primitives";
 import { SiteShell } from "@/components/SiteShell";
+import { ShorePavilion } from "@/components/shore/ShorePavilion";
 import styles from "./detail.module.css";
 
 type DetailPageProps = { params: Promise<{ slug: string }> };
@@ -24,6 +25,10 @@ export default async function AccommodationDetailPage({ params }: DetailPageProp
   const { slug } = await params;
   const stay = getAccommodation(slug);
   if (!stay) notFound();
+
+  if (stay.slug === "shore-pavilion") {
+    return <SiteShell active="/stays"><ShorePavilion shore={stay} /></SiteShell>;
+  }
 
   return (
     <SiteShell active="/stays">

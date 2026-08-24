@@ -12,11 +12,13 @@
 .skipLink:focus { transform: translateY(0); }
 
 .header {
-  position: relative;
+  position: sticky;
+  top: 0;
   z-index: 20;
   color: var(--deep);
-  background: color-mix(in srgb, var(--shell) 96%, transparent);
+  background: color-mix(in srgb, var(--shell) 88%, transparent);
   border-bottom: 1px solid var(--divider-soft);
+  backdrop-filter: blur(14px);
 }
 
 .headerInner {
@@ -24,12 +26,12 @@
   grid-template-columns: minmax(160px, 1fr) auto minmax(160px, 1fr);
   align-items: center;
   width: min(calc(100% - (2 * var(--page-gutter))), var(--width-shell));
-  min-height: 88px;
+  min-height: 76px;
   margin-inline: auto;
 }
 
 .wordmark { display: inline-flex; align-items: baseline; width: max-content; text-decoration: none; }
-.wordmark span { font-family: var(--font-display); font-size: 1.8rem; line-height: 1; }
+.wordmark span { font-family: var(--font-display); font-size: 1.72rem; line-height: 1; letter-spacing: -.02em; }
 .navList, .compactNavList, .footerLinks { list-style: none; margin: 0; padding: 0; }
 .navList { display: flex; align-items: center; gap: clamp(20px, 2.3vw, 40px); }
 .navList a { display: inline-flex; min-height: 44px; align-items: center; font-size: .88rem; font-weight: 600; text-decoration: none; border-bottom: 2px solid transparent; transition: border-color var(--motion-fast) var(--motion-ease-standard), color var(--motion-fast) var(--motion-ease-standard); }
@@ -77,6 +79,7 @@
 }
 
 @media (forced-colors: active) {
+  .header { background: Canvas; backdrop-filter: none; }
   .planLink, .mobilePlan { border: 1px solid ButtonText; }
   .navList a[aria-current="page"] { border-color: LinkText; }
 }

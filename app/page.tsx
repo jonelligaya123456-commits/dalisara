@@ -2,8 +2,9 @@ import type { Metadata } from "next";
 import { accommodations, formatPeso } from "@/content/accommodations";
 import { brand } from "@/content/brand";
 import { experiences } from "@/content/hospitality";
+import { HomeSignature } from "@/components/home/HomeSignature";
 import { MediaFrame } from "@/components/MediaFrame";
-import { Eyebrow, TextLink, TruthNotice } from "@/components/Primitives";
+import { ActionLink, Eyebrow, TextLink, TruthNotice } from "@/components/Primitives";
 import { SiteShell } from "@/components/SiteShell";
 import styles from "./home.module.css";
 
@@ -19,44 +20,33 @@ export default function HomePage() {
         <section className={styles.arrival} aria-labelledby="arrival-title">
           <div className={styles.arrivalCopy}>
             <Eyebrow>{brand.category}</Eyebrow>
-            <h1 id="arrival-title">{brand.line}</h1>
+            <h1 id="arrival-title">The coast,<br />at a slower measure.</h1>
             <p>{brand.promise} Thirty-two accommodations move from a shaded inland grove toward a broad western shore.</p>
             <div className={styles.arrivalLinks}>
-              <TextLink href="/stays">Find your place to stay</TextLink>
+              <ActionLink href="/stays">Find your place to stay</ActionLink>
               <TextLink href="/getting-here">Consider the journey</TextLink>
             </div>
           </div>
-          <MediaFrame asset="horizon" ratio="horizon" priority sizes="100vw" />
-          <p className={styles.imageTruth}>Fictional Dalisara property image. <a href="/project-note">About the concept</a></p>
+          <div className={styles.arrivalImage}>
+            <MediaFrame asset="horizon" ratio="portrait" priority sizes="(max-width: 760px) 100vw, 48vw" />
+            <p>The western horizon, approached through grove and garden.</p>
+          </div>
+          <span className={styles.coastDatum} aria-hidden="true" />
         </section>
 
-        <section className={styles.measure} aria-labelledby="measure-title">
-          <div className={styles.measureHeading}>
-            <Eyebrow>The slower measure</Eyebrow>
-            <h2 id="measure-title">Shade first. The horizon later.</h2>
-          </div>
-          <div className={styles.measureCopy}>
-            <p>Dalisara begins at a quiet arrival court, passes through grove and garden, and reveals the coast gradually. The resort stays predominantly single-level, with walking as the primary way through the property.</p>
-            <p>Luxury here is spatial generosity, considered food, a small set of meaningful experiences, warm service, and the confidence to leave some hours unprogrammed.</p>
-            <TextLink href="/about">Read the property story</TextLink>
-          </div>
-          <MediaFrame asset="groveWalk" ratio="portrait" sizes="(max-width: 760px) 100vw, 36vw" />
-        </section>
+        <HomeSignature />
 
-        <section className={styles.stays} aria-labelledby="stays-title">
+        <section className={styles.stays} aria-labelledby="home-stays-title">
           <header>
-            <Eyebrow>Five ways to settle in</Eyebrow>
-            <h2 id="stays-title">Choose the relationship to the coast.</h2>
-            <p>Garden shade, coastal proximity, a private pool, proper family space, or the widest shared residence.</p>
+            <Eyebrow>Five relationships to place</Eyebrow>
+            <h2 id="home-stays-title">Settle into shade, garden, pool, or shore.</h2>
+            <p>Each accommodation type changes the distance, outlook, outdoor room, and way a stay meets the coast.</p>
           </header>
-          <ol className={styles.stayIndex}>
+          <ol>
             {accommodations.map((stay, index) => (
               <li key={stay.slug}>
                 <span>{String(index + 1).padStart(2, "0")}</span>
-                <div>
-                  <h3>{stay.name}</h3>
-                  <p>{stay.summary}</p>
-                </div>
+                <div><h3>{stay.name}</h3><p>{stay.role}</p></div>
                 <dl>
                   <div><dt>Interior</dt><dd>{stay.size} m²</dd></div>
                   <div><dt>Green Season</dt><dd>from {formatPeso(stay.rates.green)}</dd></div>
@@ -65,51 +55,44 @@ export default function HomePage() {
               </li>
             ))}
           </ol>
-          <TextLink href="/stays">Compare all accommodations</TextLink>
+          <ActionLink href="/stays">Compare all accommodations</ActionLink>
         </section>
 
-        <section className={styles.hospitality} aria-labelledby="hospitality-title">
-          <MediaFrame asset="dining" ratio="portrait" sizes="(max-width: 760px) 100vw, 42vw" />
-          <div>
+        <section className={styles.table} aria-labelledby="home-table-title">
+          <div className={styles.tableImage}><MediaFrame asset="dining" ratio="portrait" sizes="(max-width: 760px) 100vw, 44vw" /></div>
+          <div className={styles.tableCopy}>
             <Eyebrow>Hospitality, edited</Eyebrow>
-            <h2 id="hospitality-title">One kitchen. One bar. A table in the garden.</h2>
+            <h2 id="home-table-title">One kitchen. One bar. A table in the garden.</h2>
             <p>The Shore Kitchen is the everyday centre, serving contemporary Filipino coastal cooking. Canopy Bar gathers the late afternoon. Garden Table offers private dining for two to eight from the same culinary point of view.</p>
             <TextLink href="/dining">Come to the table</TextLink>
           </div>
+          <p className={styles.tableAside}>The social heart sits between grove and shore: close enough to gather, quiet enough to leave.</p>
         </section>
 
-        <section className={styles.weather} aria-labelledby="weather-title">
-          <div className={styles.weatherText}>
+        <section className={styles.conditions} aria-labelledby="home-conditions-title">
+          <MediaFrame asset="rain" ratio="landscape" sizes="(max-width: 760px) 100vw, 62vw" />
+          <div className={styles.conditionsCopy}>
             <Eyebrow>Seasonal honesty</Eyebrow>
-            <h2 id="weather-title">The coast changes. The plan can change with it.</h2>
-            <p>Rain, cloud, changing sea conditions, and shaded hours are part of this place. Six signature experiences stay deliberately small and make their conditions visible.</p>
-            <ul>
-              {experiences.slice(0, 3).map((experience) => <li key={experience.name}>{experience.name}</li>)}
-            </ul>
-            <TextLink href="/experiences" inverse>Explore all six experiences</TextLink>
+            <h2 id="home-conditions-title">Let the conditions shape the day.</h2>
+            <p>Rain, cloud, changing sea conditions, and shaded hours belong to this coast. Six signature experiences stay deliberately small and make their conditions visible.</p>
+            <ul>{experiences.slice(0, 3).map((experience) => <li key={experience.name}>{experience.name}</li>)}</ul>
+            <TextLink href="/experiences" inverse>Follow the day</TextLink>
           </div>
-          <MediaFrame asset="rain" ratio="landscape" sizes="(max-width: 760px) 100vw, 58vw" />
         </section>
 
-        <section className={styles.journey} aria-labelledby="journey-title">
-          <div>
-            <Eyebrow>The considered journey</Eyebrow>
-            <h2 id="journey-title">A less familiar coast deserves clearer planning.</h2>
-          </div>
+        <section className={styles.journey} aria-labelledby="home-journey-title">
+          <div><Eyebrow>The considered journey</Eyebrow><h2 id="home-journey-title">A less familiar coast deserves clearer planning.</h2></div>
           <div>
             <p>Puerto Princesa is the most reliable planning gateway for this concept. Current overland guidance is approximately 2.5–4 hours, depending on vehicle and conditions. Direct San Vicente air service is date-sensitive.</p>
             <TextLink href="/getting-here">See routes and transfer guidance</TextLink>
           </div>
         </section>
 
-        <section className={styles.plan} aria-labelledby="plan-title">
+        <section className={styles.plan} aria-labelledby="home-plan-title">
+          <div><Eyebrow>From atmosphere to precision</Eyebrow><h2 id="home-plan-title">Make the stay legible.</h2></div>
           <div>
-            <Eyebrow>Progressive precision</Eyebrow>
-            <h2 id="plan-title">From atmosphere to a clear stay.</h2>
-            <p>Review category differences, all-in seasonal rates, occupancy, inclusions, and policy before any future booking step.</p>
-          </div>
-          <div className={styles.planAction}>
-            <TextLink href="/plan-your-stay">Plan a stay</TextLink>
+            <p>Review category differences, seasonal rates, occupancy, inclusions, and policy before entering the calm booking journey.</p>
+            <ActionLink href="/plan-your-stay">Plan a stay</ActionLink>
             <TruthNotice>Dalisara is a fictional resort concept. The planning journey is a portfolio simulation; availability is not checked and no reservation or payment is created.</TruthNotice>
           </div>
         </section>

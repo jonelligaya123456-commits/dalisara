@@ -10,6 +10,11 @@
 .inverseLink { color: var(--paper); }
 .textLink span, .inverseLink span { transition: transform var(--motion-fast) var(--motion-ease-emphasis); }
 .textLink:hover span, .textLink:focus-visible span, .inverseLink:hover span, .inverseLink:focus-visible span { transform: translate(3px, -3px); }
+.primaryAction, .secondaryAction { display: inline-flex; gap: 14px; align-items: center; justify-content: space-between; width: fit-content; min-height: 50px; padding: 12px 18px; font-size: .84rem; font-weight: 700; letter-spacing: .02em; text-decoration: none; border: 1px solid var(--deep); }
+.primaryAction { color: var(--paper); background: var(--deep); }
+.secondaryAction { color: var(--deep); background: color-mix(in srgb, var(--paper) 78%, transparent); }
+.primaryAction span, .secondaryAction span { transition: transform var(--motion-fast) var(--motion-ease-emphasis); }
+.primaryAction:hover span, .primaryAction:focus-visible span, .secondaryAction:hover span, .secondaryAction:focus-visible span { transform: translate(3px, -3px); }
 .factList { display: grid; grid-template-columns: repeat(auto-fit, minmax(160px, 1fr)); margin: 0; border-top: 1px solid var(--border-strong); }
 .factList div { padding: 24px 24px 24px 0; border-bottom: 1px solid var(--divider-soft); }
 .factList dt { color: var(--muted); font-size: .72rem; font-weight: 600; letter-spacing: .06em; text-transform: uppercase; }
@@ -29,4 +34,8 @@
   .pageIntro.quiet { padding-top: 56px; }
   .pageIntro h1, .pageIntro.quiet h1 { font-size: clamp(3.05rem, 15vw, 3.75rem); line-height: .94; }
   .truthNotice { grid-template-columns: 1fr; }
+}
+
+@media (forced-colors: active) {
+  .primaryAction, .secondaryAction { color: LinkText; background: Canvas; border-color: LinkText; }
 }

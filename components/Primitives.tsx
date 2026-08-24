@@ -10,6 +10,10 @@ export function TextLink({ href, children, inverse = false }: { href: string; ch
   return <Link className={inverse ? styles.inverseLink : styles.textLink} href={href} prefetch={false}>{children}<span aria-hidden="true">↗</span></Link>;
 }
 
+export function ActionLink({ href, children, inverse = false }: { href: string; children: ReactNode; inverse?: boolean }) {
+  return <Link className={inverse ? styles.secondaryAction : styles.primaryAction} href={href} prefetch={false}>{children}<span aria-hidden="true">↗</span></Link>;
+}
+
 export function PageIntro({ eyebrow, title, lead, align = "left", tone = "editorial" }: { eyebrow: string; title: string; lead: string; align?: "left" | "offset"; tone?: "editorial" | "quiet" }) {
   return (
     <header className={`${styles.pageIntro} ${align === "offset" ? styles.offset : ""} ${tone === "quiet" ? styles.quiet : ""}`}>

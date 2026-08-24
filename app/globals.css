@@ -3,6 +3,11 @@
   --limestone: #e8e1d5;
   --paper: #fffdf8;
   --deep: #17342d;
+  --coastal-sea: #65878a;
+  --coastal-sea-pale: #c8d9d7;
+  --cloud: #dbe3df;
+  --weathered-timber: #7b5944;
+  --clay: #a2593f;
   --secondary: #405a52;
   --muted: #586760;
   --border-strong: #708078;
@@ -36,6 +41,7 @@
   --width-standard: 1120px;
   --width-wide: 1320px;
   --width-shell: 1440px;
+  --width-cinematic: 1480px;
   --page-gutter: clamp(20px, 4.45vw, 64px);
   --radius-square: 0;
   --radius-subtle: 4px;
