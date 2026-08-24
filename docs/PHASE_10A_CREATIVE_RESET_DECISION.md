@@ -1,3 +1,6 @@
+> [!WARNING]
+> **SUPERSEDED**: The visual directions and styleframes in this document are superseded by the [Unified Visual Constitution](DALISARA_UNIFIED_VISUAL_CONSTITUTION.md), which contains the authoritative, owner-approved Phase 10B visual system. This document remains as historical research.
+
 # Phase 10A Creative Reset Decision
 
 PRODUCTION BASELINE:
