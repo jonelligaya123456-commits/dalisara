@@ -56,13 +56,12 @@ test("contact remains informational with no fake endpoint or delivery surface", 
   await expect(page.getByRole("main")).toContainText("No message entered or composed here is delivered");
 });
 
-test("property map exposes one concise image alternative plus the complete A-I text equivalent", async ({ page }) => {
+test("property map exposes a complete A-I atlas plus a linear reading alternative", async ({ page }) => {
   await page.goto("/about");
-  const map = page.locator('svg[role="img"]');
-  await expect(map).toHaveCount(1);
-  await expect(map.locator("title")).toHaveText("Illustrated fictional Dalisara property map");
-  await expect(map.locator("desc")).toContainText("not-to-scale");
-  await expect(page.getByRole("list", { name: "Property map zones" }).getByRole("listitem")).toHaveCount(9);
+  const map = page.getByRole("list", { name: "Property map zones" });
+  await expect(map.getByRole("listitem")).toHaveCount(9);
+  await expect(page.getByText("It is not to scale and does not show a real address, parcel, road alignment, or coordinate.")).toBeVisible();
+  await expect(page.getByRole("heading", { name: "Read the property from arrival to coast" })).toBeVisible();
   await expect(map.locator("a, button, [tabindex]")).toHaveCount(0);
 });
 
