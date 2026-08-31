@@ -6,7 +6,7 @@ const canonicalSearch = `/stays?${canonicalQuery}`;
 const publicRoutes = [
   "/", "/stays", "/stays/grove-pavilion", "/stays/shore-pavilion", "/stays/pool-villa",
   "/stays/family-pool-villa", "/stays/dalisara-house", "/dining", "/wellness", "/experiences",
-  "/destination", "/getting-here", "/about", "/accessibility", "/policies", "/contact",
+  "/destination", "/getting-here", "/about", "/accessibility", "/faq", "/policies", "/contact",
   "/privacy", "/project-note", "/plan-your-stay", "/plan-your-stay/confirmation",
 ] as const;
 
@@ -48,12 +48,15 @@ test("all public routes retain truthful unique metadata and the standalone noind
   expect((await request.get("/sitemap.xml")).status()).toBe(404);
 });
 
-test("contact remains informational with no fake endpoint or delivery surface", async ({ page }) => {
+test("contact remains a local-only demonstration with no endpoint or delivery surface", async ({ page }) => {
   await page.goto("/contact");
-  await expect(page.locator("form")).toHaveCount(0);
+  const form = page.locator("form");
+  await expect(form).toHaveCount(1);
+  await expect(form).not.toHaveAttribute("action");
+  await expect(form.locator("[name]")).toHaveCount(0);
   await expect(page.locator('a[href^="mailto:"], a[href^="tel:"]')).toHaveCount(0);
-  await expect(page.getByRole("main")).toContainText("does not provide or simulate message delivery");
-  await expect(page.getByRole("main")).toContainText("No message entered or composed here is delivered");
+  await expect(page.getByRole("main")).toContainText("without delivering an enquiry");
+  await expect(page.getByRole("main")).toContainText("no message will be sent to an operating resort or external service");
 });
 
 test("property map exposes a complete A-I atlas plus a linear reading alternative", async ({ page }) => {

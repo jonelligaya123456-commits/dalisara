@@ -16,6 +16,7 @@ const routes = [
   "/getting-here",
   "/about",
   "/accessibility",
+  "/faq",
   "/policies",
   "/contact",
   "/privacy",
