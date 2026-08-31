@@ -106,7 +106,7 @@ export function StaySearchIsland() {
   return (
     <section className={styles.searchSection} aria-labelledby="stay-search-title">
       <header className={styles.sectionHeading}>
-        <p>Availability simulation</p>
+        <p>Stage 01 of 06 · Availability simulation</p>
         <h2 id="stay-search-title">Find the shape of your stay.</h2>
         <span>Search criteria are shareable. Availability is a deterministic local demonstration—not real resort inventory.</span>
       </header>
@@ -124,7 +124,7 @@ export function StaySearchIsland() {
       {criteria && dateValidation?.valid ? (
         <div className={styles.results} aria-labelledby="results-title">
           <header className={styles.resultsHeader}>
-            <div><p>Search results</p><h3 id="results-title">{availableCount} accommodation {availableCount === 1 ? "type" : "types"} available</h3></div>
+            <div><p>Stage 02 of 06 · Selection</p><h3 id="results-title">{availableCount} accommodation {availableCount === 1 ? "type" : "types"} available</h3><span>Compare the full stay price, capacity, and spatial character before choosing one accommodation.</span></div>
             <dl><div><dt>Dates</dt><dd>{formatDate(criteria.checkIn)} – {formatDate(criteria.checkOut)}</dd></div><div><dt>Guests</dt><dd>{partyLabel(criteria)}</dd></div><div><dt>Nights</dt><dd>{dateValidation.nights.length}</dd></div></dl>
           </header>
           <p className={styles.liveStatus} aria-live="polite">{availableCount} accommodation {availableCount === 1 ? "type is" : "types are"} available for the committed search.</p>
@@ -143,7 +143,7 @@ export function StaySearchIsland() {
               const searchedNightlyRates = searchedPrice ? [...new Set(searchedPrice.nightly.map((night) => night.rate))] : [];
               return (
                 <li key={result.accommodationId} className={result.available ? styles.availableResult : styles.unavailableResult}>
-                  <div><p>{stay.location}</p><h4>{canon.name}</h4><span>{stay.summary}</span></div>
+                  <div className={styles.resultIntro}><p>{stay.location}</p><h4>{canon.name}</h4><span>{stay.summary}</span><Link href={`/stays/${result.accommodationId}`}>View accommodation details</Link></div>
                   <div className={styles.resultDetails}>
                     {searchedPrice ? <div className={styles.searchedPrice}>
                       <p><strong>{formatPeso(searchedPrice.accommodationSubtotal)}</strong> accommodation for {searchedPrice.nights} nights</p>
@@ -153,7 +153,7 @@ export function StaySearchIsland() {
                     </div> : null}
                     <dl><div><dt>Capacity</dt><dd>{stay.maximumOccupancy}</dd></div><div><dt>Seasonal nightly rates</dt><dd>{formatPeso(canon.rates.green)} Green / {formatPeso(canon.rates.high)} High / {formatPeso(canon.rates.festive)} Festive</dd></div></dl>
                   </div>
-                  {result.available ? <button type="button" onClick={() => selectStay(result.accommodationId)}>Select {canon.name}</button> : <p className={styles.reason}><strong>{result.eligible ? "Not available" : "Not eligible"}</strong><span>{result.reason}</span></p>}
+                  {result.available ? <div className={styles.resultAction}><span>Choose this accommodation</span><button type="button" onClick={() => selectStay(result.accommodationId)}>Select {canon.name}</button></div> : <p className={styles.reason}><strong>{result.eligible ? "Not available" : "Not eligible"}</strong><span>{result.reason}</span></p>}
                 </li>
               );
             })}

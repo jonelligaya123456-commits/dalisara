@@ -370,9 +370,9 @@ test("all routes keep a clean same-origin runtime and request boundary", async (
   }
 });
 
-test("the accommodation planning action reaches the unchanged transaction entry", async ({ page }) => {
+test("the accommodation planning action reaches the Wave 5 transaction entry", async ({ page }) => {
   await page.goto("/stays/grove-pavilion");
   await page.getByRole("link", { name: "See the static planning preview" }).click();
   await expect(page).toHaveURL(/\/plan-your-stay$/);
-  await expect(page.getByRole("heading", { level: 1, name: "From a clear choice to one complete review." })).toBeVisible();
+  await expect(page.getByRole("heading", { level: 1, name: "One clear path from choice to review." })).toBeVisible();
 });

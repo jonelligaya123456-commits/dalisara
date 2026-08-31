@@ -25,10 +25,10 @@ type Confirmation = {
 };
 
 const emptyGuest: GuestDetails = { fullName: "", email: "", phone: "" };
-const steps = ["Configure", "Guest details", "Review", "Confirmation"] as const;
+const steps = ["Availability", "Selection", "Configure", "Guest details", "Review", "Confirmation"] as const;
 
 function stepIndex(step: JourneyStep | "confirmation") {
-  return step === "configure" ? 0 : step === "guest-details" ? 1 : step === "review" ? 2 : 3;
+  return step === "configure" ? 2 : step === "guest-details" ? 3 : step === "review" ? 4 : 5;
 }
 
 export function BookingJourney() {
@@ -151,12 +151,12 @@ export function BookingJourney() {
   return (
     <div className={styles.journey}>
       <nav className={styles.stepNav} aria-label="Stay-planning progress">
-        <ol>{steps.map((label, index) => <li key={label} aria-current={index === currentStep ? "step" : undefined}><span>{index + 1}</span>{label}</li>)}</ol>
+        <ol>{steps.map((label, index) => <li key={label} className={index < currentStep ? styles.completedStep : undefined} aria-current={index === currentStep ? "step" : undefined}><span>{String(index + 1).padStart(2, "0")}</span><strong>{label}</strong></li>)}</ol>
       </nav>
       <p className={styles.liveStatus} aria-live="polite">{status}</p>
 
       {step === "configure" ? (
-        <section className={styles.journeyStep} aria-labelledby="configure-title">
+        <section className={styles.journeyStep} data-step="configure" aria-labelledby="configure-title">
           <header><p>Configure</p><h2 id="configure-title" ref={headingRef} tabIndex={-1}>Set the terms of this stay.</h2><span>Flexible is selected initially because it is the least restrictive rate. Choose a different plan deliberately.</span></header>
           <div className={styles.twoColumn}>
             <div>
@@ -185,18 +185,14 @@ export function BookingJourney() {
       ) : null}
 
       {step === "guest-details" ? (
-        <section className={styles.journeyStep} aria-labelledby="guest-title">
+        <section className={styles.journeyStep} data-step="guest-details" aria-labelledby="guest-title">
           <header><p>Guest details</p><h2 id="guest-title" ref={headingRef} tabIndex={-1}>Who is leading the stay?</h2><span>Dalisara is a fictional resort concept. These details remain only in memory, are not sent to a hotel, and are not restored after refresh.</span></header>
           <div className={styles.twoColumn}>
             <form className={styles.guestForm} onSubmit={submitGuest} noValidate>
               {Object.keys(guestErrors).length ? <div ref={errorRef} className={styles.errorSummary} role="alert" tabIndex={-1}><h3>Review the guest details</h3><ul>{Object.values(guestErrors).map((error) => <li key={error}>{error}</li>)}</ul></div> : null}
-              <label><span>Lead guest full name <small>Required</small></span><input type="text" name="fullName" autoComplete="name" required value={guest.fullName} onChange={(event) => setGuest({ ...guest, fullName: event.target.value })} aria-invalid={Boolean(guestErrors.fullName) || undefined} aria-describedby={guestErrors.fullName ? "full-name-error" : undefined} /></label>
-              {guestErrors.fullName ? <p id="full-name-error" className={styles.fieldError}>{guestErrors.fullName}</p> : null}
-              <label><span>Email <small>Required</small></span><input type="email" name="email" autoComplete="email" required value={guest.email} onChange={(event) => setGuest({ ...guest, email: event.target.value })} aria-invalid={Boolean(guestErrors.email) || undefined} aria-describedby={guestErrors.email ? "email-error" : undefined} /></label>
-              {guestErrors.email ? <p id="email-error" className={styles.fieldError}>{guestErrors.email}</p> : null}
-              <label><span>Phone <small>Optional</small></span><input type="tel" name="phone" autoComplete="tel" value={guest.phone ?? ""} onChange={(event) => setGuest({ ...guest, phone: event.target.value })} aria-invalid={Boolean(guestErrors.phone) || undefined} aria-describedby={guestErrors.phone ? "phone-error" : "phone-guidance"} /></label>
-              <p id="phone-guidance" className={styles.guidance}>Include an international calling code if you provide a number.</p>
-              {guestErrors.phone ? <p id="phone-error" className={styles.fieldError}>{guestErrors.phone}</p> : null}
+              <div className={styles.fieldGroup}><label><span>Lead guest full name <small>Required</small></span><input type="text" name="fullName" autoComplete="name" required value={guest.fullName} onChange={(event) => setGuest({ ...guest, fullName: event.target.value })} aria-invalid={Boolean(guestErrors.fullName) || undefined} aria-describedby={guestErrors.fullName ? "full-name-error" : undefined} /></label>{guestErrors.fullName ? <p id="full-name-error" className={styles.fieldError}>{guestErrors.fullName}</p> : null}</div>
+              <div className={styles.fieldGroup}><label><span>Email <small>Required</small></span><input type="email" name="email" autoComplete="email" required value={guest.email} onChange={(event) => setGuest({ ...guest, email: event.target.value })} aria-invalid={Boolean(guestErrors.email) || undefined} aria-describedby={guestErrors.email ? "email-error" : undefined} /></label>{guestErrors.email ? <p id="email-error" className={styles.fieldError}>{guestErrors.email}</p> : null}</div>
+              <div className={styles.fieldGroup}><label><span>Phone <small>Optional</small></span><input type="tel" name="phone" autoComplete="tel" value={guest.phone ?? ""} onChange={(event) => setGuest({ ...guest, phone: event.target.value })} aria-invalid={Boolean(guestErrors.phone) || undefined} aria-describedby={guestErrors.phone ? "phone-error" : "phone-guidance"} /></label><p id="phone-guidance" className={styles.guidance}>Include an international calling code if you provide a number.</p>{guestErrors.phone ? <p id="phone-error" className={styles.fieldError}>{guestErrors.phone}</p> : null}</div>
               <div className={styles.formActions}><button type="button" onClick={() => setStep("configure")}>Back to configuration</button><button className={styles.primaryAction} type="submit">Review this stay</button></div>
             </form>
             <BookingSummary accommodationId={selectedAccommodation} stayName={stay.name} criteria={criteria} ratePlanId={ratePlanId} transferAddOnId={transferAddOnId} />
@@ -205,22 +201,22 @@ export function BookingJourney() {
       ) : null}
 
       {step === "review" ? (
-        <section className={styles.journeyStep} aria-labelledby="review-title">
+        <section className={styles.journeyStep} data-step="review" aria-labelledby="review-title">
           <header><p>Review</p><h2 id="review-title" ref={headingRef} tabIndex={-1}>One clear view before simulation.</h2><span>This is a portfolio simulation. No reservation will be created and no payment will be processed.</span></header>
           <div className={styles.twoColumn}>
             <div className={styles.reviewDetails}>
               <section><h3>Lead guest</h3><dl><div><dt>Name</dt><dd>{guest.fullName}</dd></div><div><dt>Email</dt><dd>{guest.email}</dd></div>{guest.phone ? <div><dt>Phone</dt><dd>{guest.phone}</dd></div> : null}</dl><button type="button" onClick={() => setStep("guest-details")}>Edit guest details</button></section>
               <section><h3>Stay choices</h3><p>{stay.name} · {ratePlans[ratePlanId].name}</p><dl><div><dt>Arrival transfer</dt><dd>{transferAddOns[transferAddOnId].name} · {transferAddOnId === "none" ? formatPeso(0) : `${formatPeso(pricing.transfer)} one way`}</dd></div></dl><div className={styles.editLinks}><button type="button" onClick={() => setStep("configure")}>Edit rate plan or transfer</button><Link href={`/stays?${criteriaToQuery(criteria)}`}>Edit dates, guests, or stay</Link></div></section>
-              <aside className={styles.simulationNotice}><strong>Simulation boundary</strong><p>No operating inventory is queried, no reservation is created, no guest information is transmitted, and no payment method is requested or charged.</p></aside>
+              <aside className={styles.simulationNotice} id="simulation-boundary"><strong>Simulation boundary</strong><p>No operating inventory is queried, no reservation is created, no guest information is transmitted, and no payment method is requested or charged.</p></aside>
             </div>
             <BookingSummary accommodationId={selectedAccommodation} stayName={stay.name} criteria={criteria} ratePlanId={ratePlanId} transferAddOnId={transferAddOnId} />
           </div>
-          <button className={styles.primaryAction} type="button" onClick={confirmSimulation}>Complete simulated booking</button>
+          <div className={styles.consequentialAction}><p>Completing this step creates only an ephemeral local reference. It does not contact a resort or process payment.</p><button className={styles.primaryAction} type="button" onClick={confirmSimulation} aria-describedby="simulation-boundary">Complete simulated booking</button></div>
         </section>
       ) : null}
 
       {step === "confirmation" && confirmation ? (
-        <section className={`${styles.journeyStep} ${styles.confirmation}`} aria-labelledby="confirmation-title">
+        <section className={`${styles.journeyStep} ${styles.confirmation}`} data-step="confirmation" aria-labelledby="confirmation-title">
           <header><p>Simulated confirmation</p><h2 id="confirmation-title" ref={headingRef} tabIndex={-1}>The stay has been shaped—not reserved.</h2><span>Local simulation reference: <strong>{confirmation.reference}</strong>. It is ephemeral, contains no guest details, and is not stored.</span></header>
           <BookingSummary accommodationId={confirmation.accommodationId} stayName={stay.name} criteria={confirmation.criteria} ratePlanId={confirmation.ratePlanId} transferAddOnId={confirmation.transferAddOnId} />
           <div className={styles.confirmationBoundary}><strong>No reservation was created.<br />No payment was processed.</strong><p>Your guest details and saved draft have been cleared from the application. The reference above is not an operating hotel confirmation.</p></div>
@@ -235,7 +231,7 @@ function BookingSummary({ accommodationId, stayName, criteria, ratePlanId, trans
   const pricing = calculateBookingPrice(accommodationId, criteria, ratePlanId, transferAddOnId);
   return (
     <aside className={styles.bookingSummary} aria-label="Booking summary">
-      <p>Booking summary</p><h3>{stayName}</h3>
+      <div className={styles.summaryHeading}><div><p>Booking summary</p><h3>{stayName}</h3></div><div className={styles.summaryTotal}><span>Current total</span><strong>{formatPeso(pricing.finalTotal)}</strong><small>Fictional, all selected items</small></div></div>
       <dl>
         <div><dt>Dates</dt><dd>{formatDate(criteria.checkIn)} – {formatDate(criteria.checkOut)}</dd></div>
         <div><dt>Nights</dt><dd>{pricing.nights}</dd></div>
