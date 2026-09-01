@@ -3,7 +3,7 @@ import type { Accommodation } from "@/content/types";
 import { formatPeso } from "@/content/accommodations";
 import { mediaAssets } from "@/content/media";
 import { ShoreFrame } from "@/components/phase10b/shore/ShoreFrame";
-import styles from "@/app/%5F_phase10b/shore-pavilion/shore.module.css";
+import styles from "./ShorePavilionBase.module.css";
 import openingStyles from "./ShorePavilion.module.css";
 
 const sequenceLinks = [
