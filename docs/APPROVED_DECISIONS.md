@@ -200,6 +200,26 @@ Change this record only when the user explicitly approves a decision. Proposals 
 - Affected scope: Phase 8 governance closure, current local portfolio release status, accessibility/device evidence boundaries, final performance and JavaScript budgets, deployment-dependent validation, and the next local repository-baseline action.
 - Approval source: User's Phase 8 final owner closeout instruction dated 23 August 2026.
 
+### 2026-09-02 — Phase 10D production release and post-release performance governance
+
+- Status: `Approved`
+- Date: `2026-09-02`
+- Decision: Close Phase 10D and Waves 1–5 as `PASS / CLOSED / DEPLOYED`, approve the production release at `https://dalisara.vercel.app/` from Git SHA `9c7f91d45f55ac4f005a77d5dee43ca9ccd95129`, and close the post-release performance P1 without an application optimization or rollback.
+- Approved scope:
+  - Phase 10C and Phase 10D Waves 1–5 are closed; the Phase 10B prototype routes were removed from the public build before promotion, and their production-exposure P1 is closed;
+  - the public production release is live and verified while the resort, availability, booking, confirmation, and Contact boundaries remain fictional, deterministic, simulated, and non-delivering;
+  - the original optimized-local, cold-cache Chromium `PerformanceResourceTiming.transferSize` implementation guardrails remain `153,600 B / 150 KiB` for discovery/availability and `225,280 B / 220 KiB` for transaction;
+  - deployed Vercel cold-cache browser transfer under normal content negotiation must independently remain at or below `159,744 B / 156 KiB` for discovery/availability and `231,424 B / 226 KiB` for transaction;
+  - neither check replaces or excuses the other; the 6 KiB deployed allowance accounts only for evidence-backed CDN/compressor/generated-runtime representation differences and is not discretionary feature headroom; failures require investigation and may not trigger an automatic budget weakening;
+  - closing evidence is local Stays/Availability `152,592 B`, local transaction `221,491 B`, deployed Stays/Availability `156,388 B`, deployed transaction `226,810 B`, and same-compressor normalized values of `152,814 B` and `221,713 B` respectively;
+  - decoded Stays and booking application chunks are identical between the local and deployed builds; the observed difference is principally compression/delivery representation plus a small generated Vercel runtime delta, with no dependency or feature regression;
+  - canonical links remain intentionally absent: the standalone fictional experience is deliberately `noindex, follow`, crawlable through `robots.txt`, absent from the sitemap, and gains no concrete indexing benefit from canonical metadata at this release boundary;
+  - current HTTPS and HSTS provide the production transport baseline. Optional defense-in-depth headers and a compatible Content Security Policy should be evaluated and implemented only in a separate authorized pass because Next.js inline runtime behavior and the Home WebGL/font/image requirements need explicit compatibility validation; this is not classified as a current release-significant vulnerability.
+- Continuing constraint: Transaction JavaScript retains limited implementation headroom. New application code must satisfy both its implementation guardrail and deployed-delivery ceiling without casually consuming the delivery allowance.
+- Rationale: Production verification and the completed post-release reconciliation found no application-payload regression. The owner approved a two-layer model that preserves the original application-weight constraint while separately governing the measured public delivery representation.
+- Affected scope: Phase 10D closure, public production status, performance P1 closure, client-JavaScript governance, canonical-link P2 closure, optional security-header P2 disposition, and post-release maintenance status.
+- Approval source: User's post-release governance and documentation maintenance instruction dated 2 September 2026.
+
 ## Consolidated Phase 1 foundation
 
 `docs/PHASE_1_FOUNDATION_BRIEF.md` is the approved concise map of the complete Phase 1 decision set. Detailed authority remains with the constitution and the responsibility-specific canonical documents referenced by that brief.
