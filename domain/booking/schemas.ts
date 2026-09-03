@@ -1,6 +1,8 @@
 import { z } from "zod";
 export { parseSearchEntries } from "./search-params";
 
+z.config({ jitless: true });
+
 export const guestDetailsSchema = z.object({
   fullName: z.string().trim().min(2, "Enter the lead guest's full name.").max(100, "Keep the full name to 100 characters or fewer."),
   email: z.email("Enter a valid email address.").max(200),
