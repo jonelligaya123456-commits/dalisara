@@ -1,23 +1,10 @@
 import type { NextConfig } from "next";
+import { createContentSecurityPolicy } from "./lib/framing-policy";
 
-const contentSecurityPolicy = [
-  "default-src 'self'",
-  "script-src 'self' 'unsafe-inline'",
-  "script-src-attr 'none'",
-  "style-src 'self' 'unsafe-inline'",
-  "img-src 'self'",
-  "font-src 'self'",
-  "connect-src 'self'",
-  "media-src 'none'",
-  "worker-src 'none'",
-  "frame-src 'none'",
-  "child-src 'none'",
-  "object-src 'none'",
-  "base-uri 'self'",
-  "form-action 'self'",
-  "frame-ancestors 'none'",
-  "manifest-src 'none'",
-].join("; ");
+const contentSecurityPolicy = createContentSecurityPolicy({
+  nodeEnv: process.env.NODE_ENV,
+  vercelEnv: process.env.VERCEL_ENV,
+});
 
 const securityHeaders = [
   { key: "Content-Security-Policy", value: contentSecurityPolicy },
@@ -27,7 +14,6 @@ const securityHeaders = [
     key: "Permissions-Policy",
     value: "browsing-topics=(), camera=(), geolocation=(), microphone=(), payment=(), usb=()",
   },
-  { key: "X-Frame-Options", value: "DENY" },
 ];
 
 const nextConfig: NextConfig = {

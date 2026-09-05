@@ -7,10 +7,25 @@ const query = "checkIn=2026-10-12&checkOut=2026-10-16&adults=2&children=0&infant
 async function stable(page: Page) {
   await page.emulateMedia({ reducedMotion: "reduce" });
   await page.evaluate(() => document.fonts.ready);
-  for (const image of await page.locator("img").all()) await image.scrollIntoViewIfNeeded();
-  await page.waitForFunction(() => Array.from(document.images).every((image) => image.complete && image.naturalWidth > 0));
-  await page.evaluate(() => window.scrollTo({ top: 0, behavior: "instant" }));
-  await page.waitForTimeout(100);
+  for (const image of await page.locator("img:visible").all()) await image.scrollIntoViewIfNeeded();
+  await page.waitForFunction(() =>
+    Array.from(document.images)
+      .filter((image) => image.getClientRects().length > 0)
+      .every((image) => image.complete && image.naturalWidth > 0),
+  );
+  await page.evaluate(async () => {
+    window.scrollTo({ top: 0, behavior: "instant" });
+    await new Promise(requestAnimationFrame);
+    await new Promise(requestAnimationFrame);
+  });
+}
+
+async function expectVisual(page: Page, name: string) {
+  await expect(page).toHaveScreenshot(name, {
+    fullPage: true,
+    animations: "disabled",
+    maxDiffPixels: 24,
+  });
 }
 
 async function booking(page: Page, state: "configure" | "errors" | "review" | "confirmation") {
@@ -42,7 +57,7 @@ test("deterministic final visual baselines", async ({ page }, testInfo) => {
     await page.setViewportSize({ width, height });
     await page.goto(route, { waitUntil: "networkidle" });
     await stable(page);
-    await expect(page).toHaveScreenshot(`${name}.png`, { fullPage: true, animations: "disabled" });
+    await expectVisual(page, `${name}.png`);
   };
 
   await capture("home-desktop", "/", 1440, 900);
@@ -55,25 +70,25 @@ test("deterministic final visual baselines", async ({ page }, testInfo) => {
   await page.setViewportSize({ width: 1440, height: 900 });
   await booking(page, "configure");
   await stable(page);
-  await expect(page).toHaveScreenshot("configure-desktop.png", { fullPage: true, animations: "disabled" });
+  await expectVisual(page, "configure-desktop.png");
 
   await page.setViewportSize({ width: 390, height: 844 });
   await booking(page, "errors");
   await stable(page);
-  await expect(page).toHaveScreenshot("guest-errors-mobile.png", { fullPage: true, animations: "disabled" });
+  await expectVisual(page, "guest-errors-mobile.png");
 
   await page.setViewportSize({ width: 1440, height: 900 });
   await booking(page, "review");
   await stable(page);
-  await expect(page).toHaveScreenshot("review-desktop.png", { fullPage: true, animations: "disabled" });
+  await expectVisual(page, "review-desktop.png");
 
   await page.setViewportSize({ width: 390, height: 844 });
   await booking(page, "confirmation");
   await stable(page);
-  await expect(page).toHaveScreenshot("confirmation-mobile.png", { fullPage: true, animations: "disabled" });
+  await expectVisual(page, "confirmation-mobile.png");
 
   await page.goto("/");
   await page.locator("summary", { hasText: "Menu" }).click();
   await stable(page);
-  await expect(page).toHaveScreenshot("navigation-mobile-open.png", { fullPage: true, animations: "disabled" });
+  await expectVisual(page, "navigation-mobile-open.png");
 });

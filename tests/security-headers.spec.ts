@@ -16,7 +16,7 @@ const expectedPolicy = new Map([
   ["object-src", ["'none'"]],
   ["base-uri", ["'self'"]],
   ["form-action", ["'self'"]],
-  ["frame-ancestors", ["'none'"]],
+  ["frame-ancestors", ["'self'"]],
   ["manifest-src", ["'none'"]],
 ]);
 
@@ -63,7 +63,7 @@ test("enforced CSP and security headers match the approved static policy", async
     expect(headers["x-content-type-options"], route).toBe("nosniff");
     expect(headers["referrer-policy"], route).toBe("strict-origin-when-cross-origin");
     expect(headers["permissions-policy"], route).toBe("browsing-topics=(), camera=(), geolocation=(), microphone=(), payment=(), usb=()");
-    expect(headers["x-frame-options"], route).toBe("DENY");
+    expect(headers["x-frame-options"], route).toBeUndefined();
     expect(headers["x-powered-by"], route).toBeUndefined();
   }
   for (const route of ["/phase-10b", "/phase-10b/home", "/phase-10b/stays", "/phase-10b/shore-pavilion"]) {
