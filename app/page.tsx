@@ -26,12 +26,16 @@ export default function HomePage() {
               <ActionLink href="/stays">Find your place to stay</ActionLink>
               <TextLink href="/getting-here">Consider the journey</TextLink>
             </div>
+            <dl className={styles.arrivalMeta} aria-label="Property summary">
+              <div><dt>Scale</dt><dd>32 accommodations</dd></div>
+              <div><dt>Setting</dt><dd>San Vicente context, Palawan</dd></div>
+              <div><dt>Status</dt><dd>Fictional concept</dd></div>
+            </dl>
           </div>
           <div className={styles.arrivalImage}>
-            <MediaFrame asset="horizon" ratio="portrait" priority sizes="(max-width: 760px) 100vw, 48vw" />
+            <MediaFrame asset="horizon" ratio="portrait" priority sizes="(max-width: 760px) 100vw, 50vw" />
             <p>The western horizon, approached through grove and garden.</p>
           </div>
-          <span className={styles.coastDatum} aria-hidden="true" />
         </section>
 
         <HomeSignature />
@@ -45,8 +49,14 @@ export default function HomePage() {
           <ol>
             {accommodations.map((stay, index) => (
               <li key={stay.slug}>
-                <span>{String(index + 1).padStart(2, "0")}</span>
-                <div><h3>{stay.name}</h3><p>{stay.role}</p></div>
+                <span className={styles.stayIndex}>{String(index + 1).padStart(2, "0")}</span>
+                <div className={styles.stayThumb}>
+                  <MediaFrame asset={stay.imageKey} ratio="practical" sizes="(max-width: 720px) 100vw, 180px" />
+                </div>
+                <div className={styles.stayInfo}>
+                  <h3>{stay.name}</h3>
+                  <p>{stay.role}</p>
+                </div>
                 <dl>
                   <div><dt>Interior</dt><dd>{stay.size} m²</dd></div>
                   <div><dt>Green Season</dt><dd>from {formatPeso(stay.rates.green)}</dd></div>
@@ -59,14 +69,16 @@ export default function HomePage() {
         </section>
 
         <section className={styles.table} aria-labelledby="home-table-title">
-          <div className={styles.tableImage}><MediaFrame asset="dining" ratio="portrait" sizes="(max-width: 760px) 100vw, 44vw" /></div>
+          <div className={styles.tableImage}>
+            <MediaFrame asset="dining" ratio="portrait" sizes="(max-width: 760px) 100vw, 44vw" />
+            <p className={styles.tableAside}>The social heart sits between grove and shore: close enough to gather, quiet enough to leave.</p>
+          </div>
           <div className={styles.tableCopy}>
             <Eyebrow>Hospitality, edited</Eyebrow>
             <h2 id="home-table-title">One kitchen. One bar. A table in the garden.</h2>
             <p>The Shore Kitchen is the everyday centre, serving contemporary Filipino coastal cooking. Canopy Bar gathers the late afternoon. Garden Table offers private dining for two to eight from the same culinary point of view.</p>
             <TextLink href="/dining">Come to the table</TextLink>
           </div>
-          <p className={styles.tableAside}>The social heart sits between grove and shore: close enough to gather, quiet enough to leave.</p>
         </section>
 
         <section className={styles.conditions} aria-labelledby="home-conditions-title">

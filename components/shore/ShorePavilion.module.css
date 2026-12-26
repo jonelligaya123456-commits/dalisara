@@ -1,21 +1,19 @@
 .opening {
   position: relative;
   isolation: isolate;
-  grid-template-columns: minmax(330px, .78fr) minmax(520px, 1.22fr);
+  grid-template-columns: minmax(320px, .82fr) minmax(440px, 1.18fr);
   grid-template-rows: auto minmax(0, 1fr) auto;
   align-items: stretch;
   align-content: stretch;
-  gap: clamp(28px, 4vw, 64px);
-  min-height: calc(100svh - 76px);
-  padding: clamp(40px, 5vw, 72px) var(--shore-gutter) clamp(42px, 5vw, 72px);
+  gap: clamp(24px, 3.5vw, 48px);
+  min-height: min(820px, calc(100svh - 76px));
+  padding: clamp(44px, 5.5vw, 76px) var(--shore-gutter) clamp(44px, 5.5vw, 76px);
   color: var(--shore-paper);
-  background: var(--shore-night);
+  background: var(--deep);
 }
 
 .opening::before {
-  z-index: 4;
-  width: clamp(8px, .85vw, 13px);
-  background: var(--shore-clay);
+  display: none;
 }
 
 .openingKicker {
@@ -23,28 +21,30 @@
   grid-column: 1;
   grid-row: 1;
   align-self: start;
-  color: #d5dfda;
+  color: #cdd9d3;
 }
 
 .openingTitle {
   z-index: 3;
-  grid-column: 1 / -1;
+  grid-column: 1;
   grid-row: 2;
   align-self: center;
-  max-width: 11ch;
-  padding: clamp(20px, 4vh, 48px) 0;
+  max-width: 10ch;
+  padding: 0;
   color: var(--shore-paper);
   text-wrap: balance;
 }
 
 .opening.opening .openingTitle {
-  font-size: clamp(5.35rem, 10vw, 9.75rem);
-  letter-spacing: -.08em;
-  line-height: .76;
+  font-family: var(--font-display);
+  font-size: clamp(4.2rem, 8.2vw, 7.8rem);
+  font-weight: 400;
+  letter-spacing: -.035em;
+  line-height: .9;
 }
 
 .opening.opening .openingTitle span:last-child {
-  margin-left: clamp(30px, 8vw, 120px);
+  margin-left: clamp(18px, 4vw, 56px);
 }
 
 .openingCopy {
@@ -52,11 +52,12 @@
   grid-column: 1;
   grid-row: 3;
   align-self: end;
-  max-width: 430px;
+  max-width: 440px;
   margin: 0;
-  padding: 20px 24px 20px 0;
-  color: #e4e9e6;
-  background: linear-gradient(90deg, var(--shore-night) 72%, transparent);
+  padding: 16px 0 0;
+  border-top: 1px solid var(--hairline-light);
+  color: #d6e1dc;
+  background: transparent;
 }
 
 .openingFrame {
@@ -64,13 +65,14 @@
   grid-column: 2;
   grid-row: 1 / -1;
   align-self: stretch;
-  width: calc(100% + var(--shore-gutter));
+  width: 100%;
   min-height: 0;
-  margin-right: calc(-1 * var(--shore-gutter));
-  border-top: clamp(18px, 2.2vw, 34px) solid #0b1512;
-  border-left: clamp(12px, 1.6vw, 24px) solid #34443f;
-  clip-path: polygon(8% 0, 100% 0, 100% 100%, 0 94%);
-  background: #0b1512;
+  margin: 0;
+  border: 0;
+  border-radius: var(--radius-subtle);
+  clip-path: none;
+  background: #0d1d18;
+  box-shadow: 0 28px 64px rgb(0 0 0 / 28%);
 }
 
 .openingFrame::after {
@@ -78,27 +80,18 @@
   inset: 0;
   content: "";
   background:
-    linear-gradient(90deg, rgba(11, 21, 18, .76), transparent 36%),
-    linear-gradient(180deg, rgba(11, 21, 18, .12), transparent 55%, rgba(11, 21, 18, .28));
+    linear-gradient(90deg, rgb(21 46 39 / 28%), transparent 28%),
+    linear-gradient(180deg, rgb(11 21 18 / 8%), transparent 55%, rgb(11 21 18 / 28%));
   pointer-events: none;
 }
 
 .openingFrame img {
-  object-position: 51% 52%;
-  transform: scale(1.035);
+  object-position: 52% 52%;
+  transform: scale(1.02);
 }
 
 .openingDatum {
-  z-index: 2;
-  right: 0;
-  bottom: 25%;
-  width: min(58vw, 850px);
-  background: rgba(255, 253, 248, .62);
-}
-
-.openingDatum::before {
-  border-color: var(--shore-paper);
-  background: var(--shore-night);
+  display: none;
 }
 
 @media (max-width: 980px) {
@@ -144,23 +137,23 @@
   }
 
   .opening.opening .openingTitle {
-    font-size: clamp(3.95rem, 20vw, 5.45rem);
-    line-height: .78;
+    font-size: clamp(3.3rem, 15vw, 4.6rem);
+    line-height: .92;
   }
 
   .opening.opening .openingTitle span:last-child {
-    margin-left: 11vw;
+    margin-left: 8vw;
   }
 
   .openingFrame {
     grid-column: 1;
     grid-row: 3;
-    width: calc(100% + (2 * var(--shore-gutter)));
-    min-height: 430px;
-    margin: 0 calc(-1 * var(--shore-gutter));
-    border-top-width: 18px;
-    border-left-width: 0;
-    clip-path: polygon(0 5%, 100% 0, 100% 100%, 0 100%);
+    width: 100%;
+    min-height: 380px;
+    margin: 0;
+    border: 0;
+    border-radius: var(--radius-subtle);
+    clip-path: none;
   }
 
   .openingFrame::after {

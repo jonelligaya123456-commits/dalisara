@@ -1,32 +1,34 @@
 :root {
-  --shell: #f5f1e8;
-  --limestone: #e8e1d5;
-  --paper: #fffdf8;
-  --deep: #17342d;
-  --coastal-sea: #65878a;
-  --coastal-sea-pale: #c8d9d7;
-  --cloud: #dbe3df;
-  --weathered-timber: #7b5944;
-  --clay: #a2593f;
-  --secondary: #405a52;
-  --muted: #586760;
-  --border-strong: #708078;
-  --divider-soft: #c9c4b9;
-  --action: #1e5648;
-  --action-hover: #16463c;
-  --link: #245e50;
+  --shell: #f6f2ea;
+  --limestone: #eae3d7;
+  --paper: #fffdf9;
+  --deep: #152e27;
+  --coastal-sea: #5e7f82;
+  --coastal-sea-pale: #d2e0dd;
+  --cloud: #dfe6e2;
+  --weathered-timber: #6e503d;
+  --clay: #8f4830;
+  --secondary: #3c544c;
+  --muted: #56655e;
+  --border-strong: #6d7d75;
+  --divider-soft: #d5cfc4;
+  --hairline: rgb(21 46 39 / 12%);
+  --hairline-light: rgb(255 253 249 / 18%);
+  --action: #1b4d40;
+  --action-hover: #133b31;
+  --link: #1f5446;
   --focus-ink: #9f3f1e;
-  --focus-halo: #fffdf8;
-  --selected-bg: #d7e5de;
-  --selected-ink: #2e6758;
+  --focus-halo: #fffdf9;
+  --selected-bg: #dbe7e0;
+  --selected-ink: #245749;
   --error: #9a342e;
   --error-bg: #f6e3df;
   --warning: #79510b;
   --warning-bg: #f3e6c8;
-  --success: #2f654f;
-  --success-bg: #dbeadf;
-  --info: #315d68;
-  --info-bg: #dbe9ec;
+  --success: #2a5d48;
+  --success-bg: #dcebe0;
+  --info: #2d5762;
+  --info-bg: #dde9ec;
   --space-1: 4px;
   --space-2: 8px;
   --space-3: 16px;
@@ -48,21 +50,21 @@
   --radius-contained: 8px;
   --font-display: var(--font-newsreader), Georgia, "Times New Roman", serif;
   --font-body: var(--font-manrope), Arial, Helvetica, sans-serif;
-  --motion-fast: 160ms;
-  --motion-standard: 260ms;
-  --motion-editorial: 720ms;
+  --motion-fast: 180ms;
+  --motion-standard: 320ms;
+  --motion-editorial: 780ms;
   --motion-ease-standard: cubic-bezier(.2, .7, .2, 1);
   --motion-ease-emphasis: cubic-bezier(.16, 1, .3, 1);
   --motion-distance-small: 8px;
-  --motion-distance-medium: 20px;
+  --motion-distance-medium: 18px;
 }
 
 * { box-sizing: border-box; }
 html { scroll-behavior: auto; }
-body { margin: 0; color: var(--deep); background: var(--shell); font-family: var(--font-body); font-size: 17px; line-height: 1.65; text-rendering: optimizeLegibility; }
+body { margin: 0; color: var(--deep); background: var(--shell); font-family: var(--font-body); font-size: 16.5px; line-height: 1.65; -webkit-font-smoothing: antialiased; -moz-osx-font-smoothing: grayscale; text-rendering: optimizeLegibility; }
 img { max-width: 100%; }
 a { color: var(--link); }
-a:hover { text-decoration-thickness: 2px; }
+a:hover { text-decoration-thickness: 1.5px; }
 button, input, select, textarea { font: inherit; }
 :focus-visible { outline: 3px solid var(--focus-ink); outline-offset: 4px; box-shadow: 0 0 0 2px var(--focus-halo); }
 .surface-deep :focus-visible { outline-color: var(--focus-halo); box-shadow: 0 0 0 2px var(--deep), 0 0 0 5px var(--focus-ink); }

@@ -1,11 +1,11 @@
-.orientationHero { position: relative; display: grid; grid-template-columns: 1.04fr .18fr .78fr; grid-template-rows: 1fr auto; min-height: min(780px, calc(100svh - 80px)); padding: 72px max(32px, calc((100vw - var(--width-wide)) / 2)) 56px; overflow: hidden; color: var(--paper); background: var(--deep); }
+.orientationHero { position: relative; display: grid; grid-template-columns: 1.04fr .16fr .8fr; grid-template-rows: 1fr auto; min-height: min(760px, calc(100svh - 76px)); padding: 64px max(var(--page-gutter), calc((100vw - var(--width-wide)) / 2)) 52px; overflow: hidden; color: var(--paper); background: var(--deep); }
 .orientationHero::before { position: absolute; inset: 0; background: linear-gradient(110deg, transparent 0 52%, rgba(200,217,215,.08) 52% 64%, transparent 64%); content: ""; }
 .heroCopy { position: relative; z-index: 2; align-self: center; max-width: 720px; padding-right: 5vw; }
-.heroCopy h1 { margin: 0; font-family: var(--font-display); font-size: clamp(3.8rem, 7.5vw, 7.3rem); font-weight: 430; line-height: .9; letter-spacing: -.045em; animation: editorial-settle-y var(--motion-editorial) var(--motion-ease-emphasis) both; }
+.heroCopy h1 { margin: 0; font-family: var(--font-display); font-size: clamp(3.3rem, 6.2vw, 6.2rem); font-weight: 400; line-height: .96; letter-spacing: -.03em; animation: editorial-settle-y var(--motion-editorial) var(--motion-ease-emphasis) both; }
 .heroCopy > p { max-width: 540px; margin: 36px 0 0; color: #d7e1dc; }
 .heroRoute { z-index: 2; display: grid; grid-template-rows: auto 1fr auto 1fr auto; justify-items: center; align-items: center; padding: 32px 0; color: #d7e1dc; font-size: .66rem; font-weight: 650; letter-spacing: .12em; text-transform: uppercase; writing-mode: vertical-rl; }
 .heroRoute i { width: 1px; height: 100%; background: rgba(255,255,255,.35); }
-.heroImage { min-height: 520px; align-self: stretch; animation: image-settle var(--motion-editorial) var(--motion-ease-emphasis) both; }
+.heroImage { min-height: 500px; align-self: stretch; border-radius: var(--radius-subtle); animation: image-settle var(--motion-editorial) var(--motion-ease-emphasis) both; }
 .heroImage :global(img) { object-position: 54% center; }
 .heroKey { z-index: 2; grid-column: 1 / -1; display: grid; grid-template-columns: repeat(3, minmax(0,1fr)); max-width: 680px; padding-top: 28px; border-top: 1px solid rgba(255,255,255,.28); }
 .heroKey span { font-family: var(--font-display); font-size: 1.9rem; }.heroKey small { color: #b9c8c1; font-size: .63rem; letter-spacing: .1em; text-transform: uppercase; }
