@@ -22,7 +22,7 @@ export type Accommodation = {
   amenities: string[];
   accessibility?: string;
   rates: SeasonRates;
-  imageKey: "interior" | "poolVilla" | "horizon" | "groveWalk";
+  imageKey: "interior" | "poolVilla" | "horizon" | "groveWalk" | "familyPoolVilla" | "dalisaraHouse";
 };
 
 export type MediaAsset = {

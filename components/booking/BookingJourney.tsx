@@ -13,7 +13,9 @@ import { guestDetailsSchema, parseSearchEntries } from "@/domain/booking/schemas
 import { createSessionDraft, parseSessionDraft, reconcileSessionDraft, SESSION_KEY } from "@/domain/booking/session";
 import { calculateTransferPrice, transferAddOns } from "@/domain/booking/transfers";
 import { transferAddOnIds, type AccommodationId, type GuestDetails, type JourneyStep, type RatePlanId, type SearchCriteria, type TransferAddOnId } from "@/domain/booking/types";
-import { criteriaToQuery, partyLabel } from "./search-helpers";
+import { AvailabilityResults } from "./AvailabilityResults";
+import { SearchForm, type SearchFields } from "./SearchForm";
+import { blankSearch, criteriaToFields, criteriaToQuery, partyLabel } from "./search-helpers";
 import styles from "./booking.module.css";
 
 type Confirmation = {
@@ -37,6 +39,8 @@ export function BookingJourney() {
   const parsedSearch = useMemo(() => parseSearchEntries(Array.from(searchParams.entries())), [searchParams]);
   const [initialized, setInitialized] = useState(false);
   const [criteria, setCriteria] = useState<SearchCriteria | null>(null);
+  const [searchFields, setSearchFields] = useState<SearchFields>({ ...blankSearch });
+  const [searchErrors, setSearchErrors] = useState<string[]>([]);
   const [selectedAccommodation, setSelectedAccommodation] = useState<AccommodationId | null>(null);
   const [ratePlanId, setRatePlanId] = useState<RatePlanId>("flexible");
   const [transferAddOnId, setTransferAddOnId] = useState<TransferAddOnId>("none");
@@ -45,21 +49,27 @@ export function BookingJourney() {
   const [guestErrors, setGuestErrors] = useState<Record<string, string>>({});
   const [status, setStatus] = useState("");
   const [confirmation, setConfirmation] = useState<Confirmation | null>(null);
+  const [copiedRef, setCopiedRef] = useState(false);
   const headingRef = useRef<HTMLHeadingElement>(null);
   const errorRef = useRef<HTMLDivElement>(null);
 
   useEffect(() => {
     if (parsedSearch.kind !== "valid") {
+      setCriteria(null);
+      setSelectedAccommodation(null);
+      setSearchErrors(parsedSearch.kind === "invalid" ? parsedSearch.errors : []);
       setInitialized(true);
       return;
     }
     setCriteria(parsedSearch.criteria);
+    setSearchFields(criteriaToFields(parsedSearch.criteria));
+    setSearchErrors([]);
     const raw = sessionStorage.getItem(SESSION_KEY);
     const stored = parseSessionDraft(raw);
     if (!stored.valid) {
       if (raw) {
         sessionStorage.removeItem(SESSION_KEY);
-        setStatus("An invalid saved draft was safely discarded. Return to stays to choose an accommodation.");
+        setStatus("An invalid saved draft was safely discarded. Choose an accommodation below.");
       }
       setInitialized(true);
       return;
@@ -69,7 +79,7 @@ export function BookingJourney() {
     setRatePlanId(restored.selectedRatePlan ?? "flexible");
     setTransferAddOnId(restored.selectedTransfer);
     setStep(restored.step);
-    setStatus(restored.invalidationMessage ?? restored.guestRefreshMessage ?? "Your non-sensitive stay-planning draft was restored for this browser session.");
+    setStatus(restored.invalidationMessage ?? restored.guestRefreshMessage ?? (restored.selectedAccommodation ? "Your non-sensitive stay-planning draft was restored for this browser session." : ""));
     setInitialized(true);
   }, [parsedSearch]);
 
@@ -88,19 +98,124 @@ export function BookingJourney() {
     if (initialized && selectedAccommodation) headingRef.current?.focus();
   }, [initialized, selectedAccommodation, step]);
 
-  if (!initialized) return <div className={`${styles.statePanel} ${styles.preparingState}`}><h2>Preparing your stay details.</h2><p>The route remains meaningful while the local draft is checked.</p></div>;
-
-  if (parsedSearch.kind !== "valid" || !criteria) {
-    return <div className={styles.statePanel} role="alert"><h2>Start with valid stay details.</h2><p>{parsedSearch.kind === "invalid" ? parsedSearch.errors.join(" ") : "No complete search was provided."}</p><Link href="/stays">Search stays</Link></div>;
+  function submitSearch(event: FormEvent<HTMLFormElement>) {
+    event.preventDefault();
+    const result = parseSearchEntries(Object.entries(searchFields));
+    if (result.kind !== "valid") {
+      setSearchErrors(result.kind === "invalid" ? result.errors : ["Select check-in and check-out dates to check availability."]);
+      return;
+    }
+    setSearchErrors([]);
+    setSelectedAccommodation(null);
+    setStatus("");
+    router.push(`/plan-your-stay?${criteriaToQuery(result.criteria)}`, { scroll: false });
   }
 
+  function selectStay(accommodationId: AccommodationId) {
+    if (!criteria) return;
+    sessionStorage.setItem(SESSION_KEY, JSON.stringify(createSessionDraft({
+      search: criteria,
+      selectedAccommodation: accommodationId,
+      selectedRatePlan: "flexible",
+      selectedTransfer: "none",
+      step: "configure",
+    })));
+    setSelectedAccommodation(accommodationId);
+    setRatePlanId("flexible");
+    setTransferAddOnId("none");
+    setStep("configure");
+    setStatus("");
+  }
+
+  if (!initialized) {
+    return (
+      <div className={`${styles.statePanel} ${styles.preparingState}`}>
+        <h2>Preparing your stay details.</h2>
+        <p>The route remains meaningful while the local draft is checked.</p>
+      </div>
+    );
+  }
+
+  const activeStepIndex =
+    parsedSearch.kind !== "valid" || !criteria
+      ? 0
+      : !selectedAccommodation
+        ? 1
+        : stepIndex(step);
+
+  const stepNav = (
+    <nav className={styles.stepNav} aria-label="Stay-planning progress">
+      <ol>
+        {steps.map((label, index) => (
+          <li
+            key={label}
+            className={index < activeStepIndex ? styles.completedStep : undefined}
+            aria-current={index === activeStepIndex ? "step" : undefined}
+          >
+            <span>{String(index + 1).padStart(2, "0")}</span>
+            <strong>{label}</strong>
+          </li>
+        ))}
+      </ol>
+    </nav>
+  );
+
+  // Stage 01 directly inside /plan-your-stay — no dead-end alert when clicking "Plan a stay" directly.
+  if (parsedSearch.kind !== "valid" || !criteria) {
+    return (
+      <div className={styles.journey}>
+        {stepNav}
+        <p className={styles.liveStatus} aria-live="polite">{status}</p>
+        <section className={styles.journeyStep} data-step="availability" aria-labelledby="availability-inline-title">
+          <header>
+            <p>Availability</p>
+            <h2 id="availability-inline-title">Begin with dates and guests.</h2>
+            <span>Select your dates in the coastal calendar below to compare all five accommodation tiers before configuring your stay.</span>
+          </header>
+          <SearchForm
+            fields={searchFields}
+            onChange={setSearchFields}
+            onSubmit={submitSearch}
+            errors={searchErrors}
+            submitLabel="Check availability"
+          />
+        </section>
+      </div>
+    );
+  }
+
+  // Stage 02 directly inside /plan-your-stay when dates are set but no stay is selected yet.
   if (!selectedAccommodation) {
-    return <div className={styles.statePanel}><h2>Choose an accommodation before configuration.</h2><p>{status || "Your dates and guest counts are ready, but no valid selected stay is active."}</p><Link href={`/stays?${criteriaToQuery(criteria)}`}>View matching stays</Link></div>;
+    return (
+      <div className={styles.journey}>
+        {stepNav}
+        <p className={styles.liveStatus} aria-live="polite">{status}</p>
+        <section className={styles.journeyStep} data-step="selection" aria-labelledby="selection-inline-title">
+          <header>
+            <p>Selection</p>
+            <h2 id="selection-inline-title">Choose an accommodation before configuration.</h2>
+            <span>{status || "Your dates and guest counts are ready. Adjust them below or select an available stay to continue."}</span>
+          </header>
+          <SearchForm
+            fields={searchFields}
+            onChange={setSearchFields}
+            onSubmit={submitSearch}
+            errors={searchErrors}
+            submitLabel="Update dates & guests"
+          />
+          <AvailabilityResults
+            criteria={criteria}
+            onSelect={selectStay}
+            resetHref="/plan-your-stay"
+            showStageEyebrow={false}
+          />
+        </section>
+      </div>
+    );
   }
 
   const stay = accommodations.find((item) => item.slug === selectedAccommodation)!;
   const pricing = calculateBookingPrice(selectedAccommodation, criteria, ratePlanId, transferAddOnId);
-  const currentStep = stepIndex(step);
 
   function continueFromConfigure() {
     if (!isRatePlanEligible(ratePlanId, pricing.nights)) {
@@ -136,23 +251,38 @@ export function BookingJourney() {
     crypto.getRandomValues(bytes);
     const reference = `DAL-SIM-${bytes[0].toString(36).toUpperCase()}${bytes[1].toString(36).toUpperCase()}`;
     setConfirmation({ reference, accommodationId: selectedAccommodation, ratePlanId, transferAddOnId, criteria });
+    setCopiedRef(false);
     setGuest({ ...emptyGuest });
     sessionStorage.removeItem(SESSION_KEY);
     setStep("confirmation");
     setStatus("The local simulation is complete. No reservation or payment was created.");
   }
 
+  async function copyReference(reference: string) {
+    try {
+      await navigator.clipboard.writeText(reference);
+      setCopiedRef(true);
+      window.setTimeout(() => setCopiedRef(false), 2600);
+    } catch {
+      setCopiedRef(false);
+      setStatus("Clipboard access was unavailable. Select the reference code above to copy it manually.");
+    }
+  }
+
   function restart() {
     sessionStorage.removeItem(SESSION_KEY);
     setGuest({ ...emptyGuest });
+    setSelectedAccommodation(null);
     router.push("/stays");
   }
 
+  const confirmedPricing = confirmation
+    ? calculateBookingPrice(confirmation.accommodationId, confirmation.criteria, confirmation.ratePlanId, confirmation.transferAddOnId)
+    : null;
+
   return (
     <div className={styles.journey}>
-      <nav className={styles.stepNav} aria-label="Stay-planning progress">
-        <ol>{steps.map((label, index) => <li key={label} className={index < currentStep ? styles.completedStep : undefined} aria-current={index === currentStep ? "step" : undefined}><span>{String(index + 1).padStart(2, "0")}</span><strong>{label}</strong></li>)}</ol>
-      </nav>
+      {stepNav}
       <p className={styles.liveStatus} aria-live="polite">{status}</p>
 
       {step === "configure" ? (
@@ -176,7 +306,10 @@ export function BookingJourney() {
                   return <label key={id} className={transferAddOnId === id ? styles.selectedOption : ""}><input type="radio" name="transferAddOn" value={id} checked={transferAddOnId === id} onChange={() => setTransferAddOnId(id)} /><span><strong>{transfer.name}</strong><small>{transfer.route}</small><em>{id === "puerto-princesa-private" ? `${formatPeso(calculateTransferPrice(id, criteria))} for this party · ${transfer.priceCopy}` : transfer.priceCopy}</em></span></label>;
                 })}
               </fieldset>
-              <div className={styles.editLinks}><Link href={`/stays?${criteriaToQuery(criteria)}`}>Change dates or guests</Link><Link href={`/stays?${criteriaToQuery(criteria)}`}>Choose another accommodation</Link></div>
+              <div className={styles.editLinks}>
+                <Link href={`/stays?${criteriaToQuery(criteria)}`}>Change dates or guests</Link>
+                <button type="button" onClick={() => setSelectedAccommodation(null)}>Choose another accommodation</button>
+              </div>
             </div>
             <BookingSummary accommodationId={selectedAccommodation} stayName={stay.name} criteria={criteria} ratePlanId={ratePlanId} transferAddOnId={transferAddOnId} />
           </div>
@@ -215,12 +348,64 @@ export function BookingJourney() {
         </section>
       ) : null}
 
-      {step === "confirmation" && confirmation ? (
+      {step === "confirmation" && confirmation && confirmedPricing ? (
         <section className={`${styles.journeyStep} ${styles.confirmation}`} data-step="confirmation" aria-labelledby="confirmation-title">
-          <header><p>Simulated confirmation</p><h2 id="confirmation-title" ref={headingRef} tabIndex={-1}>The stay has been shaped—not reserved.</h2><span>Local simulation reference: <strong>{confirmation.reference}</strong>. It is ephemeral, contains no guest details, and is not stored.</span></header>
-          <BookingSummary accommodationId={confirmation.accommodationId} stayName={stay.name} criteria={confirmation.criteria} ratePlanId={confirmation.ratePlanId} transferAddOnId={confirmation.transferAddOnId} />
-          <div className={styles.confirmationBoundary}><strong>No reservation was created.<br />No payment was processed.</strong><p>Your guest details and saved draft have been cleared from the application. The reference above is not an operating hotel confirmation.</p></div>
-          <button className={styles.primaryAction} type="button" onClick={restart}>Start over</button>
+          <header>
+            <p>Simulated confirmation</p>
+            <h2 id="confirmation-title" ref={headingRef} tabIndex={-1}>The stay has been shaped—not reserved.</h2>
+            <span>Local simulation reference: <strong>{confirmation.reference}</strong>. It is ephemeral, contains no guest details, and is not stored.</span>
+          </header>
+
+          <div className={styles.confirmationGrid}>
+            <BookingSummary
+              accommodationId={confirmation.accommodationId}
+              stayName={stay.name}
+              criteria={confirmation.criteria}
+              ratePlanId={confirmation.ratePlanId}
+              transferAddOnId={confirmation.transferAddOnId}
+            />
+
+            <aside className={styles.confirmationAside} aria-label="Reference and arrival details">
+              <div className={styles.referenceCard}>
+                <p className={styles.cardEyebrow}>Simulated reference</p>
+                <div className={styles.referenceRow}>
+                  <code className={styles.referenceCode}>{confirmation.reference}</code>
+                  <button
+                    type="button"
+                    className={styles.copyRefBtn}
+                    onClick={() => copyReference(confirmation.reference)}
+                  >
+                    {copiedRef ? "Copied" : "Copy reference"}
+                  </button>
+                </div>
+                <small>Ephemeral session code only. Contains no guest details and is not saved anywhere.</small>
+              </div>
+
+              <div className={styles.arrivalCard}>
+                <p className={styles.cardEyebrow}>Arrival &amp; transfer summary</p>
+                <h3>{transferAddOns[confirmation.transferAddOnId].name}</h3>
+                <p>{transferAddOns[confirmation.transferAddOnId].route}</p>
+                <dl>
+                  <div><dt>Primary gateway</dt><dd>Puerto Princesa (approx. 2.5–4 hr overland)</dd></div>
+                  <div><dt>Arrival sequence</dt><dd>Screened court → Grove → Shore Line</dd></div>
+                  <div><dt>Check-in / Check-out</dt><dd>3:00 PM / 12:00 PM (Asia/Manila)</dd></div>
+                  {confirmedPricing.cancellationBoundary ? (
+                    <div><dt>Cancellation boundary</dt><dd className={styles.nowrapDate}>{formatDate(confirmedPricing.cancellationBoundary)}</dd></div>
+                  ) : null}
+                </dl>
+              </div>
+
+              <div className={styles.confirmationBoundary}>
+                <p className={styles.cardEyebrow}>What happens next</p>
+                <strong>No reservation was created.<br />No payment was processed.</strong>
+                <p>Your guest details and saved draft have been cleared from the application. The reference above is not an operating hotel confirmation.</p>
+                <div className={styles.confirmationActions}>
+                  <button className={styles.primaryAction} type="button" onClick={restart}>Start over</button>
+                  <Link className={styles.secondaryLink} href="/getting-here">Explore Getting Here</Link>
+                </div>
+              </div>
+            </aside>
+          </div>
         </section>
       ) : null}
     </div>
@@ -233,7 +418,7 @@ function BookingSummary({ accommodationId, stayName, criteria, ratePlanId, trans
     <aside className={styles.bookingSummary} aria-label="Booking summary">
       <div className={styles.summaryHeading}><div><p>Booking summary</p><h3>{stayName}</h3></div><div className={styles.summaryTotal}><span>Current total</span><strong>{formatPeso(pricing.finalTotal)}</strong><small>Fictional, all selected items</small></div></div>
       <dl>
-        <div><dt>Dates</dt><dd>{formatDate(criteria.checkIn)} – {formatDate(criteria.checkOut)}</dd></div>
+        <div><dt>Dates</dt><dd className={styles.summaryDates}>{formatDate(criteria.checkIn)} – {formatDate(criteria.checkOut)}</dd></div>
         <div><dt>Nights</dt><dd>{pricing.nights}</dd></div>
         <div><dt>Guests</dt><dd>{partyLabel(criteria)}</dd></div>
         <div><dt>Rate plan</dt><dd>{ratePlans[ratePlanId].name}</dd></div>

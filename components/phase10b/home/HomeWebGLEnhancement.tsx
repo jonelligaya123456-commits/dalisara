@@ -41,45 +41,24 @@ vec2 coverUv(vec2 uv, float imageAspect) {
   return clamp(uv, vec2(0.002), vec2(0.998));
 }
 
-float luminance(vec3 color) {
-  return dot(color, vec3(0.2126, 0.7152, 0.0722));
-}
-
 void main() {
-  float opening = smoothstep(0.16, 0.86, u_progress);
-  float middle = sin(opening * 3.14159265);
+  float opening = smoothstep(0.18, 0.88, u_progress);
+  float drift = sin(opening * 3.14159265);
   vec2 uv = v_uv;
 
-  vec2 approachUv = uv;
-  approachUv.x += (uv.y - 0.5) * 0.048 * middle;
-  vec3 approachSeed = texture(u_approach, coverUv(approachUv, u_approach_aspect)).rgb;
-  float shadeDepth = luminance(approachSeed) - 0.46;
-  approachUv += vec2(shadeDepth * 0.024, -shadeDepth * 0.012) * middle;
+  vec2 approachUv = (uv - 0.5) * (1.03 - opening * 0.03) + 0.5;
+  approachUv.x += (uv.x - 0.5) * 0.018 * drift;
   vec3 approach = texture(u_approach, coverUv(approachUv, u_approach_aspect)).rgb;
 
-  vec2 horizonUv = (uv - 0.5) * (1.08 - opening * 0.08) + 0.5;
-  horizonUv.x += (0.5 - uv.x) * 0.035 * middle;
-  horizonUv.y += (0.5 - uv.y) * 0.018 * middle;
+  vec2 horizonUv = (uv - 0.5) * (1.05 - opening * 0.05) + 0.5;
+  horizonUv.x -= (uv.x - 0.5) * 0.016 * drift;
   vec3 horizon = texture(u_horizon, coverUv(horizonUv, u_horizon_aspect)).rgb;
 
-  vec2 centre = vec2(0.56, 0.52);
-  vec2 halfSize = mix(vec2(0.13, 0.22), vec2(0.62, 0.58), opening);
-  vec2 scaled = vec2((uv.x - centre.x) * u_aspect, uv.y - centre.y);
-  vec2 scaledHalf = vec2(halfSize.x * u_aspect, halfSize.y);
-  vec2 distanceToBox = abs(scaled) - scaledHalf;
-  float signedBox = max(distanceToBox.x, distanceToBox.y);
-  float aperture = 1.0 - smoothstep(-0.018, 0.018, signedBox);
-  float jamb = 1.0 - smoothstep(0.006, 0.028, abs(signedBox));
-
-  float verticalRelease = smoothstep(0.74, 0.30, uv.y) * middle;
-  float depthMix = clamp(aperture * (0.84 + verticalRelease * 0.16), 0.0, 1.0);
-  vec3 color = mix(approach * vec3(0.82, 0.86, 0.80), horizon, depthMix);
-  color *= 1.0 - jamb * middle * 0.48;
-
-  float waterDatum = smoothstep(0.006, 0.0, abs(uv.y - mix(0.63, 0.5, opening)));
-  color = mix(color, vec3(0.80, 0.88, 0.87), waterDatum * middle * 0.32);
-  float softLight = smoothstep(0.2, 0.9, opening) * smoothstep(0.15, 0.8, uv.x);
-  color += vec3(0.035, 0.045, 0.042) * softLight;
+  // Smooth full-bleed atmospheric crossfade with subtle directional depth — no rectangular seam or horizontal line.
+  float blend = smoothstep(0.20, 0.82, opening);
+  vec3 color = mix(approach * vec3(0.95, 0.97, 0.95), horizon, blend);
+  float coastalGlow = smoothstep(0.25, 0.95, opening) * smoothstep(0.12, 0.85, uv.x);
+  color += vec3(0.02, 0.028, 0.026) * coastalGlow;
 
   outColor = vec4(color, 1.0);
 }`;
@@ -116,7 +95,7 @@ function createProgram(gl: WebGL2RenderingContext) {
 }
 
 function optimizedSource(source: string) {
-  const width = window.innerWidth <= 720 ? 1080 : 1920;
+  const width = window.innerWidth <= 720 ? 828 : 1600;
   return `/_next/image?url=${encodeURIComponent(source)}&w=${width}&q=75`;
 }
 

@@ -54,7 +54,8 @@
   --motion-standard: 320ms;
   --motion-editorial: 780ms;
   --motion-ease-standard: cubic-bezier(.2, .7, .2, 1);
-  --motion-ease-emphasis: cubic-bezier(.16, 1, .3, 1);
+  --motion-ease-emphasis: cubic-bezier(0.23, 1, 0.32, 1);
+  --motion-ease-tactile: cubic-bezier(0.23, 1, 0.32, 1);
   --motion-distance-small: 8px;
   --motion-distance-medium: 18px;
 }
@@ -70,7 +71,7 @@ button, input, select, textarea { font: inherit; }
 .surface-deep :focus-visible { outline-color: var(--focus-halo); box-shadow: 0 0 0 2px var(--deep), 0 0 0 5px var(--focus-ink); }
 ::selection { color: var(--deep); background: var(--selected-bg); }
 h1, h2, h3, p { text-wrap: pretty; }
-main { overflow: clip; }
+main { overflow-x: clip; position: relative; z-index: 2; }
 .reading-shell { width: min(calc(100% - (2 * var(--page-gutter))), var(--width-reading)); margin-inline: auto; }
 .standard-shell { width: min(calc(100% - (2 * var(--page-gutter))), var(--width-standard)); margin-inline: auto; }
 .wide-shell { width: min(calc(100% - (2 * var(--page-gutter))), var(--width-wide)); margin-inline: auto; }
@@ -102,8 +103,17 @@ main { overflow: clip; }
 }
 
 @keyframes image-settle {
-  from { transform: scale(1.018); }
-  to { transform: scale(1); }
+  from { opacity: .94; transform: scale(1.015); }
+  to { opacity: 1; transform: scale(1); }
+}
+
+@keyframes route-enter {
+  from { opacity: .94; transform: translateY(6px); }
+  to { opacity: 1; transform: none; }
+}
+
+.route-transition {
+  animation: route-enter 380ms var(--motion-ease-tactile) backwards;
 }
 
 @keyframes state-enter {

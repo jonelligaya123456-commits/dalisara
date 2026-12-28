@@ -88,7 +88,7 @@ export const accommodations: Accommodation[] = [
     amenities: ["Shared living and dining", "Individual climate control", "Filtered water", "Wi-Fi", "Family equipment on request"],
     accessibility: "One Family Pool Villa has a step-free route, accessible primary bedroom and bath, wider circulation, and roll-in shower. Its private pool is not claimed as independently wheelchair accessible.",
     rates: accommodationCanon["family-pool-villa"].rates,
-    imageKey: "poolVilla",
+    imageKey: "familyPoolVilla",
   },
   {
     slug: "dalisara-house",
@@ -107,7 +107,7 @@ export const accommodations: Accommodation[] = [
     outdoor: ["Private pool", "Large covered veranda", "Outdoor dining", "Private garden"],
     amenities: ["Pantry and refreshment area", "Expanded minibar", "Long-stay storage", "Wi-Fi", "High-touch relaxed service"],
     rates: accommodationCanon["dalisara-house"].rates,
-    imageKey: "horizon",
+    imageKey: "dalisaraHouse",
   },
 ];
 

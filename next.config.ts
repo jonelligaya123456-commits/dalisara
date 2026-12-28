@@ -20,7 +20,10 @@ const nextConfig: NextConfig = {
   reactStrictMode: true,
   poweredByHeader: false,
   images: {
-    qualities: [60, 75],
+    formats: ["image/avif", "image/webp"],
+    qualities: [60, 65, 75],
+    deviceSizes: [640, 828, 1080, 1200, 1600, 1920],
+    imageSizes: [160, 320, 480, 640],
   },
   async headers() {
     return [

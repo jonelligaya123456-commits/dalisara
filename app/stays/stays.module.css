@@ -6,20 +6,20 @@
 .openingIntro {
   display: grid;
   grid-template-columns: minmax(0, 1.22fr) minmax(280px, .48fr);
-  gap: 18px 8vw;
+  gap: 24px 8vw;
   align-items: end;
   margin-bottom: clamp(40px, 5vw, 60px);
 }
 
-.openingIntro > :first-child { grid-column: 1 / -1; }
+.openingIntro > :first-child { grid-column: 1 / -1; margin-bottom: 12px; }
 
 .opening h1 {
   margin: 0;
   max-width: 820px;
   font-family: var(--font-display);
-  font-size: clamp(3.2rem, 6vw, 5.8rem);
+  font-size: clamp(3.1rem, 5.8vw, 5.65rem);
   font-weight: 400;
-  line-height: .96;
+  line-height: 1.03;
   letter-spacing: -.03em;
 }
 
@@ -231,12 +231,18 @@
 }
 
 .stayMedia img {
-  transition: transform 680ms var(--motion-ease-emphasis);
+  transition: transform 640ms var(--motion-ease-tactile);
 }
 
-.stay:focus-within .stayMedia img { transform: scale(1.028); }
+.stay:focus-within .stayMedia img { transform: scale(1.035) translateY(-2px); }
 @media (hover: hover) and (pointer: fine) {
-  .stay:has(a:hover) .stayMedia img { transform: scale(1.028); }
+  .stay:has(a:hover) .stayMedia img,
+  .stay:hover .stayMedia img { transform: scale(1.035) translateY(-2px); }
+  .stay:hover .stayMedia figure { box-shadow: 0 28px 68px rgb(21 46 39 / 14%); }
+}
+
+.stayMedia figure {
+  transition: box-shadow 520ms var(--motion-ease-tactile);
 }
 
 .stayCopy { max-width: 580px; }

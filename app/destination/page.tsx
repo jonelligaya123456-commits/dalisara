@@ -10,7 +10,7 @@ export const metadata: Metadata = { title: "Destination", description: "Long Bea
 export default function DestinationPage() {
   return <SiteShell active="/destination"><main id="main-content">
     <header className={styles.coastHero}>
-      <MediaFrame asset="destinationCoast" ratio="landscape" priority sizes="(max-width: 760px) 100vw, 72vw" className={styles.coastImage} />
+      <MediaFrame asset="destinationCoast" ratio="landscape" priority sizes="(max-width: 900px) 100vw, 70vw" className={styles.coastImage} />
       <div className={styles.placeMark}><Eyebrow>San Vicente · Palawan</Eyebrow><p>Western coast<br />changing weather<br />long horizon</p></div>
       <div className={styles.heroTitle}><h1>A long coast, reached with intention.</h1><p>Dalisara takes its measure from San Vicente’s western shore: distance, changing weather, and an arrival that becomes clearer when the journey is understood.</p></div>
       <p className={styles.imageNote}>An atmospheric coastal study, not a photograph of a specific San Vicente location.</p>

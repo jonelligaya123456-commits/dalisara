@@ -39,11 +39,11 @@
   max-width: 720px;
   margin: 0;
   font-family: var(--font-display);
-  font-size: clamp(3.1rem, 5.4vw, 5.4rem);
+  font-size: clamp(3rem, 5.2vw, 5.3rem);
   font-weight: 400;
-  line-height: .96;
+  line-height: 1.03;
   letter-spacing: -.03em;
-  animation: editorial-settle-y var(--motion-editorial) var(--motion-ease-emphasis) both;
+  animation: editorial-settle-y var(--motion-editorial) var(--motion-ease-tactile) both;
 }
 
 .heroStatement > p {
@@ -201,7 +201,8 @@
   .tableHero { display: flex; flex-direction: column; background: var(--shell); }
   .tableImage { order: 1; height: 340px; min-height: 0; }
   .heroCopy { order: 0; padding: 48px var(--page-gutter) 32px; }
-  .heroCopy h1 { font-size: clamp(2.8rem, 13vw, 3.8rem); }
+  .heroCopy [data-eyebrow] { margin: 0 0 24px; }
+  .heroCopy h1 { font-size: clamp(2.8rem, 13vw, 3.8rem); line-height: 1.04; }
   .mealBand { grid-template-columns: repeat(3, auto); justify-content: start; gap: 18px; }
   .point, .day, .private { padding: 72px var(--page-gutter); }
 }

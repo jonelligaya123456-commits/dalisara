@@ -3,7 +3,7 @@ import type { MediaAsset } from "./types";
 export const mediaAssets: Record<string, MediaAsset> = {
   horizon: {
     id: "DAL-P3-001",
-    src: "/images/dalisara-horizon.png",
+    src: "/images/dalisara-horizon.webp",
     classification: "fictional Dalisara representation",
     method: "Generated with the OpenAI built-in image generation tool from a Dalisara-specific architectural editorial brief.",
     rights: "Project-generated for portfolio use; no third-party source image or identifiable real property supplied.",
@@ -16,7 +16,7 @@ export const mediaAssets: Record<string, MediaAsset> = {
   },
   interior: {
     id: "DAL-P3-002",
-    src: "/images/shore-pavilion-interior.png",
+    src: "/images/shore-pavilion-interior.webp",
     classification: "fictional Dalisara representation",
     method: "Generated with the OpenAI built-in image generation tool from the approved Shore Pavilion character.",
     rights: "Project-generated for portfolio use; no third-party source image or identifiable real property supplied.",
@@ -29,7 +29,7 @@ export const mediaAssets: Record<string, MediaAsset> = {
   },
   dining: {
     id: "DAL-P3-003",
-    src: "/images/shore-kitchen-table.png",
+    src: "/images/shore-kitchen-table.webp",
     classification: "generic generated editorial atmosphere",
     method: "Generated with the OpenAI built-in image generation tool as a non-documentary dining validation scene.",
     rights: "Project-generated for portfolio use; the partially visible person is synthetic and unidentifiable.",
@@ -42,7 +42,7 @@ export const mediaAssets: Record<string, MediaAsset> = {
   },
   rain: {
     id: "DAL-P3-004",
-    src: "/images/rain-coast.png",
+    src: "/images/rain-coast.webp",
     classification: "generic generated editorial atmosphere",
     method: "Generated with the OpenAI built-in image generation tool as non-documentary San Vicente-context atmosphere.",
     rights: "Project-generated for portfolio use; not represented as a photograph of a verified real location.",
@@ -55,7 +55,7 @@ export const mediaAssets: Record<string, MediaAsset> = {
   },
   poolVilla: {
     id: "DAL-P3-005",
-    src: "/images/pool-villa.png",
+    src: "/images/pool-villa.webp",
     classification: "fictional Dalisara representation",
     method: "Generated with the OpenAI built-in image generation tool from the approved Pool Villa character.",
     rights: "Project-generated for portfolio use; no third-party source image or identifiable real property supplied.",
@@ -68,7 +68,7 @@ export const mediaAssets: Record<string, MediaAsset> = {
   },
   movement: {
     id: "DAL-P3-006",
-    src: "/images/movement-pavilion.png",
+    src: "/images/movement-pavilion.webp",
     classification: "fictional Dalisara representation",
     method: "Generated with the OpenAI built-in image generation tool from the approved Movement Pavilion character.",
     rights: "Project-generated for portfolio use; the distant person is synthetic and unidentifiable.",
@@ -81,7 +81,7 @@ export const mediaAssets: Record<string, MediaAsset> = {
   },
   groveWalk: {
     id: "DAL-P3-007",
-    src: "/images/grove-walk.png",
+    src: "/images/grove-walk.webp",
     classification: "fictional Dalisara representation",
     method: "Generated with the OpenAI built-in image generation tool from the approved grove-to-coast arrival sequence.",
     rights: "Project-generated for portfolio use; the two adult figures are synthetic and unidentifiable.",
@@ -94,7 +94,7 @@ export const mediaAssets: Record<string, MediaAsset> = {
   },
   paddle: {
     id: "DAL-P3-008",
-    src: "/images/first-light-paddle.png",
+    src: "/images/first-light-paddle.webp",
     classification: "generic generated editorial atmosphere",
     method: "Generated with the OpenAI built-in image generation tool from the approved First Light Paddle and weather-aware experience direction.",
     rights: "Project-generated for portfolio use; the two adult figures are synthetic and unidentifiable, and no documentary location is claimed.",
@@ -107,7 +107,7 @@ export const mediaAssets: Record<string, MediaAsset> = {
   },
   destinationCoast: {
     id: "DAL-P3-009",
-    src: "/images/long-beach-context.png",
+    src: "/images/long-beach-context.webp",
     classification: "generic generated editorial atmosphere",
     method: "Generated with the OpenAI built-in image generation tool as non-documentary San Vicente-context atmosphere.",
     rights: "Project-generated for portfolio use; no verified real location, landmark, resort property, or exact Dalisara position is represented.",
@@ -120,7 +120,7 @@ export const mediaAssets: Record<string, MediaAsset> = {
   },
   arrivalThreshold: {
     id: "DAL-P3-010",
-    src: "/images/arrival-threshold.png",
+    src: "/images/arrival-threshold.webp",
     classification: "fictional Dalisara representation",
     method: "Generated with the OpenAI built-in image generation tool from the approved shade-to-horizon arrival and material direction.",
     rights: "Project-generated for portfolio use; the distant adult figure is synthetic and unidentifiable, and no real property is depicted.",
@@ -130,5 +130,31 @@ export const mediaAssets: Record<string, MediaAsset> = {
     job: "Give Our Place a unique lead that explains low rooflines, deep shade, human scale, and the grove-to-coast sequence.",
     status: "owner-approved current portfolio release asset",
     alt: "A low timber and plaster threshold opens from a rain-washed grove toward a distant pale coast.",
+  },
+  familyPoolVilla: {
+    id: "DAL-P11-001",
+    src: "/images/family-pool-villa.webp",
+    classification: "fictional Dalisara representation",
+    method: "Generated from a Dalisara-specific two-bedroom Family Pool Villa architectural brief matching the overcast coastal palette.",
+    rights: "Project-generated for portfolio use; no third-party source image or identifiable real property supplied.",
+    acquisitionDate: "2026-12-29",
+    ratio: "3:2",
+    subjectPosition: "Shaded timber eaves and open dining terrace mid-frame, dark-stone family pool in foreground, tropical ferns around perimeter.",
+    job: "Give the Family Pool Villa tier bespoke photography distinct from the one-bedroom Pool Villa.",
+    status: "owner-approved current portfolio release asset",
+    alt: "A low two-bedroom timber and limestone family villa opens onto a shaded dining terrace and rectangular dark-stone pool framed by damp tropical ferns.",
+  },
+  dalisaraHouse: {
+    id: "DAL-P11-002",
+    src: "/images/dalisara-house.webp",
+    classification: "fictional Dalisara representation",
+    method: "Generated from a Dalisara-specific flagship Dalisara House residence architectural brief matching the overcast coastal palette.",
+    rights: "Project-generated for portfolio use; no third-party source image or identifiable real property supplied.",
+    acquisitionDate: "2026-12-29",
+    ratio: "3:2",
+    subjectPosition: "Broad weathered timber veranda left-center, private stone infinity pool extending toward misty western sea horizon on right.",
+    job: "Give the flagship Dalisara House residence bespoke photography distinct from the homepage horizon hero.",
+    status: "owner-approved current portfolio release asset",
+    alt: "A wide single-story weathered timber and plaster coastal house with a broad covered veranda and private stone pool overlooking a misty western sea.",
   },
 };

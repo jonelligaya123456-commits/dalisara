@@ -1,4 +1,11 @@
-.frame { position: relative; width: 100%; min-width: 0; overflow: hidden; margin: 0; background: var(--limestone); }
+.frame {
+  position: relative;
+  width: 100%;
+  min-width: 0;
+  overflow: hidden;
+  margin: 0;
+  background: linear-gradient(155deg, #d7ded8, #e5dfd3);
+}
 .frame img { object-fit: cover; }
 .frame[data-media-id="DAL-P3-001"] img { object-position: 54% 52%; }
 .frame[data-media-id="DAL-P3-002"] img { object-position: 50% 52%; }
@@ -10,6 +17,8 @@
 .frame[data-media-id="DAL-P3-008"] img { object-position: 58% 50%; }
 .frame[data-media-id="DAL-P3-009"] img { object-position: 58% 50%; }
 .frame[data-media-id="DAL-P3-010"] img { object-position: 50% 52%; }
+.frame[data-media-id="DAL-P11-001"] img { object-position: 50% 54%; }
+.frame[data-media-id="DAL-P11-002"] img { object-position: 50% 50%; }
 .horizon { aspect-ratio: 21 / 9; }
 .landscape { aspect-ratio: 3 / 2; }
 .portrait { aspect-ratio: 4 / 5; }

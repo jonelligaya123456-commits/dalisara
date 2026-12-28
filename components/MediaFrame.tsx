@@ -14,7 +14,17 @@ export function MediaFrame({ asset, ratio = "landscape", priority = false, sizes
   const media = mediaAssets[asset];
   return (
     <figure className={`${styles.frame} ${styles[ratio]} ${className}`} data-media-id={media.id}>
-      <Image src={media.src} alt={media.alt} fill sizes={sizes} priority={priority} fetchPriority={priority ? "high" : "low"} quality={priority ? 75 : 60} />
+      <Image
+        src={media.src}
+        alt={media.alt}
+        fill
+        sizes={sizes}
+        priority={priority}
+        loading={priority ? "eager" : "lazy"}
+        decoding={priority ? "sync" : "async"}
+        fetchPriority={priority ? "high" : "low"}
+        quality={priority ? 75 : 65}
+      />
     </figure>
   );
 }

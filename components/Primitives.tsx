@@ -3,7 +3,7 @@ import type { ReactNode } from "react";
 import styles from "./Primitives.module.css";
 
 export function Eyebrow({ children }: { children: ReactNode }) {
-  return <p className={styles.eyebrow}>{children}</p>;
+  return <p className={styles.eyebrow} data-eyebrow>{children}</p>;
 }
 
 export function TextLink({ href, children, inverse = false }: { href: string; children: ReactNode; inverse?: boolean }) {

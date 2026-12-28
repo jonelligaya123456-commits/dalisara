@@ -27,16 +27,21 @@ export function HomeTransition({ approach, grove, horizon }: { approach: MediaAs
   const update = useCallback(() => {
     const run = runRef.current;
     if (!run) return;
+    if (window.matchMedia("(max-width: 760px)").matches) {
+      setProgress(1);
+      return;
+    }
     const rect = run.getBoundingClientRect();
     const distance = Math.max(run.offsetHeight - window.innerHeight + 76, 1);
     const next = clamp((76 - rect.top) / distance);
     setProgress(next);
-    if (next > 0.04 && next < 0.98) setRendererRequested(true);
+    if (next > 0.2 && next < 0.96) setRendererRequested(true);
   }, []);
 
   useEffect(() => {
     const motion = window.matchMedia("(prefers-reduced-motion: reduce)");
-    if (motion.matches) return;
+    const mobile = window.matchMedia("(max-width: 760px)");
+    if (motion.matches || mobile.matches) return;
     const frame = window.requestAnimationFrame(() => {
       setEnhanced(true);
       update();
@@ -50,15 +55,22 @@ export function HomeTransition({ approach, grove, horizon }: { approach: MediaAs
     };
   }, [update]);
 
-  const threshold = clamp((progress - 0.08) / 0.5);
-  const coast = clamp((progress - 0.36) / 0.48);
-  const horizonProgress = clamp((progress - 0.62) / 0.38);
-  const rendererVisibility = Math.sin(Math.PI * clamp((progress - 0.08) / 0.84));
+  // Clean phased crossfade: SVG topographic diagram fades completely out BEFORE any photo fades in.
+  const planOpacity = clamp(1 - progress / 0.18);
+  const approachOpacity = clamp((progress - 0.16) / 0.1) * clamp(1 - (progress - 0.36) / 0.12);
+  const groveOpacity = clamp((progress - 0.4) / 0.12) * clamp(1 - (progress - 0.64) / 0.14);
+  const horizonOpacity = clamp((progress - 0.66) / 0.16);
+  const copyTone = progress < 0.2 ? "light" : "dark";
+  const rendererVisibility = progress > 0.22 && progress < 0.42
+    ? Math.sin(Math.PI * clamp((progress - 0.22) / 0.2)) * 0.55
+    : 0;
+
   const stageStyle = {
     "--home-progress": progress,
-    "--home-threshold": threshold,
-    "--home-coast": coast,
-    "--home-horizon": horizonProgress,
+    "--home-plan-opacity": planOpacity,
+    "--home-approach-opacity": approachOpacity,
+    "--home-grove-opacity": groveOpacity,
+    "--home-horizon-opacity": horizonOpacity,
   } as CSSProperties;
 
   return (
@@ -67,27 +79,28 @@ export function HomeTransition({ approach, grove, horizon }: { approach: MediaAs
       className={styles.run}
       data-enhanced={enhanced ? "true" : "false"}
       data-renderer-state={rendererState}
+      data-copy-tone={copyTone}
       style={stageStyle}
     >
       <div className={styles.stage}>
         <div className={styles.planField} aria-hidden="true">
-          <svg viewBox="0 0 1200 760" preserveAspectRatio="none">
-            <path className={styles.coastWash} d="M0 0h188c48 98-30 205 23 316s-28 227 11 444H0z" />
-            <path className={styles.coastEdge} d="M188 0c48 98-30 205 23 316s-28 227 11 444" />
-            <path className={styles.guestPath} d="M1070 650C912 593 865 486 746 418S485 329 236 236" />
-            <path className={styles.topology} d="M1020 104C820 152 743 126 606 207S361 281 260 370M1120 291C885 308 827 276 695 336S444 412 286 521M1046 520C848 492 768 478 630 538S374 601 236 650" />
+          <svg viewBox="0 0 1200 760" preserveAspectRatio="xMidYMid slice">
+            <path className={styles.coastWash} d="M0 0h210c46 110-32 220 18 330s-24 218 14 430H0z" />
+            <path className={styles.coastEdge} d="M210 0c46 110-32 220 18 330s-24 218 14 430" />
+            <path className={styles.topology} d="M1040 84C830 132 745 108 604 192S356 266 248 352M1130 250C892 270 826 240 694 298S442 368 278 468M1060 448C858 422 768 412 628 466S382 522 252 572" />
+            <path className={styles.guestPath} d="M1018 420C892 380 824 316 706 286S448 258 286 196" />
           </svg>
-          <span className={styles.arrivalLabel}>Arrival Grove</span>
-          <span className={styles.groveLabel}>Grove Quarter</span>
-          <span className={styles.socialLabel}>Social Heart</span>
           <span className={styles.shoreLabel}>Shore Line</span>
+          <span className={styles.socialLabel}>Social Heart</span>
+          <span className={styles.groveLabel}>Grove Quarter</span>
+          <span className={styles.arrivalLabel}>Arrival Grove</span>
         </div>
 
         <figure className={`${styles.plane} ${styles.approach}`} data-media-id={approach.id}>
-          <Image src={approach.src} alt="" fill sizes="100vw" quality={60} />
+          <Image src={approach.src} alt="" fill sizes="100vw" quality={65} />
         </figure>
         <figure className={`${styles.plane} ${styles.grove}`} data-media-id={grove.id}>
-          <Image src={grove.src} alt="" fill sizes="(max-width: 760px) 100vw, 52vw" quality={60} />
+          <Image src={grove.src} alt="" fill sizes="100vw" quality={65} />
         </figure>
         <figure className={`${styles.plane} ${styles.horizon}`} data-media-id={horizon.id}>
           <Image src={horizon.src} alt={horizon.alt} fill sizes="100vw" quality={75} />
@@ -105,11 +118,10 @@ export function HomeTransition({ approach, grove, horizon }: { approach: MediaAs
           </div>
         ) : null}
 
-        <div className={styles.architecture} aria-hidden="true"><span /><span /><span /></div>
-        <div className={styles.datum} aria-hidden="true" />
+        <div className={styles.stageScrim} aria-hidden="true" />
         <div className={`${styles.stageCopy} ${styles.motionCopy}`}>
-          <p>{progress < 0.48 ? "Shade" : progress < 0.78 ? "Interval" : "Horizon"}</p>
-          <h3>{progress < 0.34 ? "A coast revealed by degrees." : progress < 0.7 ? "The route becomes a threshold." : "The coast, at a slower measure."}</h3>
+          <p>{progress < 0.42 ? "Shade" : progress < 0.72 ? "Interval" : "Horizon"}</p>
+          <h3>{progress < 0.3 ? "A coast revealed by degrees." : progress < 0.66 ? "The route becomes a threshold." : "The coast, at a slower measure."}</h3>
         </div>
         <div className={`${styles.stageCopy} ${styles.reducedCopy}`}>
           <p>Horizon</p>

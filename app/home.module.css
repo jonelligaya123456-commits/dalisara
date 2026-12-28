@@ -19,23 +19,24 @@
   padding: clamp(36px, 4.5vw, 68px) clamp(0px, 2vw, 24px) clamp(32px, 4vw, 52px);
 }
 
-.arrivalCopy :global(.eyebrow) {
+.arrivalCopy [data-eyebrow] {
   color: var(--secondary);
   font-size: .68rem;
   letter-spacing: .1em;
-  margin-bottom: 28px;
+  line-height: 1.5;
+  margin: 0 0 28px;
 }
 
 .arrivalCopy h1 {
   margin: 0;
   max-width: 640px;
   font-family: var(--font-display);
-  font-size: clamp(3.4rem, 5.9vw, 6rem);
+  font-size: clamp(3.3rem, 5.7vw, 5.85rem);
   font-weight: 400;
-  line-height: .96;
+  line-height: 1.03;
   letter-spacing: -.03em;
   color: var(--deep);
-  animation: editorial-settle-y var(--motion-editorial) var(--motion-ease-emphasis) both;
+  animation: editorial-settle-y var(--motion-editorial) var(--motion-ease-tactile) both;
 }
 
 .arrivalCopy > p {
@@ -174,10 +175,16 @@
   margin-inline: -12px;
   border-bottom: 1px solid var(--hairline);
   border-radius: var(--radius-subtle);
-  transition: background-color var(--motion-standard) var(--motion-ease-standard);
+  transition: background-color 260ms var(--motion-ease-tactile), transform 260ms var(--motion-ease-tactile);
 }
 
-.stays li:hover,
+@media (hover: hover) and (pointer: fine) {
+  .stays li:hover {
+    background: color-mix(in srgb, var(--shell) 68%, transparent);
+    transform: translateY(-2px);
+  }
+}
+
 .stays li:focus-within {
   background: color-mix(in srgb, var(--shell) 68%, transparent);
 }
@@ -198,12 +205,12 @@
 }
 
 .stayThumb img {
-  transition: transform 620ms var(--motion-ease-emphasis);
+  transition: transform 640ms var(--motion-ease-tactile);
 }
 
 .stays li:hover .stayThumb img,
 .stays li:focus-within .stayThumb img {
-  transform: scale(1.045);
+  transform: scale(1.045) translateY(-2px);
 }
 
 .stays h3 {
@@ -432,9 +439,12 @@
   .arrivalCopy {
     padding: 48px 0 36px;
   }
+  .arrivalCopy [data-eyebrow] {
+    margin: 0 0 24px;
+  }
   .arrivalCopy h1 {
-    font-size: clamp(3rem, 13.5vw, 4.2rem);
-    line-height: .98;
+    font-size: clamp(2.9rem, 13vw, 4.1rem);
+    line-height: 1.04;
   }
   .arrivalMeta {
     grid-template-columns: 1fr 1fr;

@@ -36,15 +36,17 @@
 .navList, .compactNavList, .footerLinks { list-style: none; margin: 0; padding: 0; }
 .navList { display: flex; align-items: center; gap: clamp(22px, 2.5vw, 42px); }
 .navList a { position: relative; display: inline-flex; min-height: 44px; align-items: center; color: var(--secondary); font-size: .84rem; font-weight: 500; letter-spacing: .01em; text-decoration: none; transition: color var(--motion-fast) var(--motion-ease-standard); }
-.navList a::after { content: ""; position: absolute; right: 0; bottom: 10px; left: 0; height: 1px; background: var(--deep); transform: scaleX(0); transform-origin: left center; transition: transform var(--motion-standard) var(--motion-ease-emphasis); }
+.navList a::after { content: ""; position: absolute; right: 0; bottom: 10px; left: 0; height: 1px; background: var(--deep); transform: scaleX(0); transform-origin: left center; transition: transform var(--motion-standard) var(--motion-ease-tactile); }
 .navList a:hover, .navList a[aria-current="page"] { color: var(--deep); }
 .navList a:hover::after, .navList a[aria-current="page"]::after { transform: scaleX(1); }
-.planLink { justify-self: end; display: inline-flex; min-height: 42px; align-items: center; padding-inline: 22px; color: var(--paper); background: var(--deep); font-size: .82rem; font-weight: 500; letter-spacing: .02em; text-decoration: none; border: 1px solid var(--deep); border-radius: var(--radius-subtle); transition: background-color var(--motion-fast) var(--motion-ease-standard), border-color var(--motion-fast) var(--motion-ease-standard), transform var(--motion-fast) var(--motion-ease-standard); }
+.planLink { justify-self: end; display: inline-flex; min-height: 42px; align-items: center; padding-inline: 22px; color: var(--paper); background: var(--deep); font-size: .82rem; font-weight: 500; letter-spacing: .02em; text-decoration: none; border: 1px solid var(--deep); border-radius: var(--radius-subtle); transition: background-color 200ms var(--motion-ease-tactile), border-color 200ms var(--motion-ease-tactile), transform 160ms var(--motion-ease-tactile); }
 .planLink:hover { background: var(--action-hover); border-color: var(--action-hover); }
-.planLink:active { transform: scale(.985); }
+.planLink:active { transform: scale(.975); }
 .mobileNav { display: none; }
 
 .footer {
+  position: relative;
+  z-index: 1;
   display: grid;
   grid-template-columns: 2fr 1fr 1fr;
   gap: 56px 48px;

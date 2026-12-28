@@ -31,7 +31,7 @@
 .intro h1 {
   max-width: 780px;
   font-size: clamp(3rem, 5.8vw, 5.5rem);
-  line-height: .96;
+  line-height: 1.04;
 }
 
 .intro > p {
@@ -51,7 +51,7 @@
 .compactIntro h1 {
   max-width: 900px;
   font-size: clamp(2.8rem, 5vw, 4.8rem);
-  line-height: 1;
+  line-height: 1.04;
 }
 
 .compactIntro .lead {
@@ -74,7 +74,7 @@
 
 .statementIntro h1 {
   font-size: clamp(3rem, 6vw, 5.75rem);
-  line-height: .94;
+  line-height: 1.04;
 }
 
 .statementIntro .lead {
@@ -85,11 +85,12 @@
 }
 
 .kicker {
-  margin: 0 0 18px;
+  margin: 0 0 28px;
   color: var(--muted);
   font-size: .74rem;
   font-weight: 700;
   letter-spacing: .08em;
+  line-height: 1.45;
   text-transform: uppercase;
 }
 

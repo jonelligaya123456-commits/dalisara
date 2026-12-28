@@ -20,9 +20,10 @@
   gap: 12px;
   margin: 0;
   color: var(--muted);
-  font-size: .71rem;
+  font-size: .7rem;
   font-weight: 600;
   letter-spacing: .12em;
+  line-height: 1.5;
   text-transform: uppercase;
 }
 
@@ -40,7 +41,7 @@
   font-family: var(--font-display);
   font-size: clamp(2.8rem, 5.4vw, 5.2rem);
   font-weight: 400;
-  line-height: .96;
+  line-height: 1.02;
   letter-spacing: -.03em;
 }
 
@@ -51,7 +52,7 @@
 }
 
 .run { position: relative; }
-.run[data-enhanced="true"] { height: 210vh; }
+.run[data-enhanced="true"] { height: 220vh; }
 
 .stage {
   position: relative;
@@ -61,7 +62,7 @@
   min-height: 560px;
   overflow: hidden;
   color: var(--paper);
-  background: var(--deep);
+  background: #dce3dc;
 }
 
 .run[data-enhanced="true"] .stage {
@@ -69,84 +70,92 @@
   top: 76px;
 }
 
-.stage::after {
+.stageScrim {
   content: "";
   position: absolute;
   inset: auto 0 0;
-  z-index: 7;
-  height: 46%;
+  z-index: 6;
+  height: 44%;
   background: linear-gradient(180deg, transparent, rgb(14 30 25 / 72%));
+  opacity: calc(1 - var(--home-plan-opacity, 0));
   pointer-events: none;
 }
 
 .planField,
-.plane,
-.architecture {
+.plane {
   position: absolute;
   inset: 0;
   margin: 0;
-  transform-origin: 50% 55%;
-  will-change: transform, opacity, clip-path;
+  will-change: transform, opacity;
 }
 
+/* Topographic diagram fades completely out BEFORE approach/grove/horizon fade in — zero slicing or bleed. */
 .planField {
   z-index: 1;
-  opacity: calc(1 - var(--home-progress, .82) * 1.35);
+  opacity: var(--home-plan-opacity, 0);
   background:
-    radial-gradient(circle at 72% 24%, rgb(255 255 255 / 55%), transparent 30%),
-    linear-gradient(105deg, #d7ded8 0 18%, #eeeae1 18% 58%, #dce2da 58% 100%);
-  transform: perspective(1100px) rotateX(calc(var(--home-progress, .82) * 8deg)) translateY(calc(var(--home-progress, .82) * -6%)) scale(calc(1 - var(--home-progress, .82) * .06));
+    radial-gradient(circle at 74% 22%, rgb(255 253 249 / 56%), transparent 32%),
+    linear-gradient(108deg, #d7ded8 0 20%, #eeeae1 20% 62%, #dde3dc 62% 100%);
+  transform: scale(calc(1 + (1 - var(--home-plan-opacity, 0)) * 0.03));
+  pointer-events: none;
 }
 
-.planField svg { width: 100%; height: 100%; }
+.planField svg { display: block; width: 100%; height: 100%; }
 .coastWash { fill: #7f9b9b; opacity: .72; }
 .coastEdge { fill: none; stroke: #2c5452; stroke-width: 2; }
-.guestPath { fill: none; stroke: var(--weathered-timber); stroke-linecap: round; stroke-width: 4; stroke-dasharray: 8 8; }
-.topology { fill: none; stroke: #6b796d; stroke-width: 1.5; opacity: .38; }
+.guestPath { fill: none; stroke: var(--weathered-timber); stroke-linecap: round; stroke-width: 3.5; stroke-dasharray: 8 8; }
+.topology { fill: none; stroke: #6b796d; stroke-width: 1.4; opacity: .36; }
 
 .planField > span {
   position: absolute;
-  padding: 6px 12px;
+  padding: 6px 13px;
   color: var(--deep);
-  background: rgb(255 253 249 / 86%);
-  border: 1px solid rgb(21 46 39 / 14%);
+  background: rgb(255 253 249 / 90%);
+  border: 1px solid rgb(21 46 39 / 16%);
   border-radius: 999px;
   font-size: .64rem;
   font-weight: 600;
-  letter-spacing: .09em;
+  letter-spacing: .1em;
   text-transform: uppercase;
+  box-shadow: 0 6px 20px rgb(21 46 39 / 8%);
 }
 
-.arrivalLabel { right: 8%; bottom: 14%; }
-.groveLabel { right: 33%; bottom: 29%; }
-.socialLabel { left: 38%; top: 45%; }
-.shoreLabel { left: 14%; top: 29%; }
+/* Positioned in upper/middle safe zone well above bottom stageCopy */
+.shoreLabel { left: 16%; top: 19%; }
+.socialLabel { left: 39%; top: 34%; }
+.groveLabel { right: 27%; top: 44%; }
+.arrivalLabel { right: 9%; top: 53%; }
 
-.plane { z-index: 2; background: var(--deep); }
-.plane img { object-fit: cover; }
+.plane {
+  background: var(--deep);
+}
 
+.plane img {
+  display: block;
+  object-fit: cover;
+}
+
+/* Full-bleed crossfade + gentle scale — NO clip-path inset or polygon seams. */
 .approach {
-  opacity: calc(.92 - var(--home-coast, .7));
-  clip-path: inset(calc((1 - var(--home-threshold, 1)) * 14%) calc((1 - var(--home-threshold, 1)) * 22%) calc((1 - var(--home-threshold, 1)) * 14%));
-  transform: scale(calc(1.06 - var(--home-threshold, 1) * .06));
+  z-index: 2;
+  opacity: var(--home-approach-opacity, 0);
+  transform: scale(calc(1.04 - var(--home-approach-opacity, 0) * 0.04));
 }
 
 .approach img { object-position: 50% 52%; }
 
 .grove {
-  z-index: 4;
-  opacity: calc((.02 + var(--home-coast, .7) * .98) * (1 - var(--home-horizon, .55) * .98));
-  clip-path: inset(0 calc((1 - var(--home-coast, .7)) * 45%) 0 0);
-  transform: scale(calc(1.06 - var(--home-coast, .7) * .04));
+  z-index: 3;
+  opacity: var(--home-grove-opacity, 0);
+  transform: scale(calc(1.04 - var(--home-grove-opacity, 0) * 0.04));
 }
 
 .grove img { object-position: 48% 53%; }
 
 .horizon {
-  z-index: 3;
-  opacity: calc(.02 + var(--home-coast, .7) * .98);
-  clip-path: inset(calc((1 - var(--home-coast, .7)) * 18%) calc((1 - var(--home-coast, .7)) * 18%));
-  transform: scale(calc(1.06 - var(--home-horizon, .55) * .06));
+  z-index: 4;
+  opacity: var(--home-horizon-opacity, 1);
+  transform: scale(calc(1.04 - var(--home-horizon-opacity, 1) * 0.04));
 }
 
 .horizon img { object-position: 54% 52%; }
@@ -156,32 +165,10 @@
   z-index: 5;
   inset: 0;
   pointer-events: none;
-  transition: opacity 220ms linear;
+  transition: opacity 260ms linear;
 }
 
 .renderer canvas { display: block; width: 100%; height: 100%; }
-
-/* Soft atmospheric vignette framing instead of harsh dark rectangles */
-.architecture {
-  z-index: 6;
-  opacity: calc(var(--home-threshold, 1) * (1 - var(--home-horizon, .55)) * .75);
-  background: radial-gradient(ellipse at center, transparent 48%, rgb(15 28 24 / 52%) 100%);
-  pointer-events: none;
-}
-
-.architecture span { display: none; }
-
-/* Delicate horizon hairline */
-.datum {
-  position: absolute;
-  z-index: 7;
-  left: 0;
-  right: 0;
-  top: calc(64% - var(--home-progress, .82) * 14%);
-  height: 1px;
-  background: rgb(255 253 249 / 28%);
-  pointer-events: none;
-}
 
 .stageCopy {
   position: absolute;
@@ -189,26 +176,52 @@
   left: var(--page-gutter);
   bottom: clamp(44px, 6vw, 80px);
   width: min(680px, calc(100% - 2 * var(--page-gutter)));
-  text-shadow: 0 2px 24px rgb(0 0 0 / 35%);
+  transition: color 240ms var(--motion-ease-tactile);
+}
+
+.run[data-copy-tone="light"] .stageCopy {
+  color: var(--deep);
+  text-shadow: none;
+}
+
+.run[data-copy-tone="light"] .stageCopy p {
+  color: var(--secondary);
+}
+
+.run[data-copy-tone="light"] .stageCopy p::before {
+  background: var(--deep);
+  opacity: .45;
+}
+
+.run[data-copy-tone="dark"] .stageCopy {
+  color: var(--paper);
+  text-shadow: 0 2px 24px rgb(0 0 0 / 36%);
+}
+
+.run[data-copy-tone="dark"] .stageCopy p {
+  color: #dfe9e4;
+}
+
+.run[data-copy-tone="dark"] .stageCopy p::before {
+  background: rgb(255 253 249 / 72%);
 }
 
 .stageCopy p {
   display: inline-flex;
   align-items: center;
   gap: 10px;
-  margin: 0 0 14px;
+  margin: 0 0 18px;
   font-size: .7rem;
   font-weight: 600;
   letter-spacing: .16em;
+  line-height: 1.5;
   text-transform: uppercase;
-  color: #dfe9e4;
 }
 
 .stageCopy p::before {
   content: "";
   width: 24px;
   height: 1px;
-  background: rgb(255 253 249 / 72%);
 }
 
 .stageCopy h3 {
@@ -216,7 +229,7 @@
   font-family: var(--font-display);
   font-size: clamp(2.4rem, 5vw, 4.9rem);
   font-weight: 400;
-  line-height: .98;
+  line-height: 1.03;
   letter-spacing: -.028em;
 }
 
@@ -232,16 +245,17 @@
 
 .progress span {
   display: block;
-  width: calc(var(--home-progress, .82) * 100%);
+  width: calc(var(--home-progress, 1) * 100%);
   height: 100%;
   background: var(--paper);
 }
 
-/* 9-Zone Coastal Atlas */
+/* Interactive 9-Zone Coastal Atlas */
 .orientation {
   width: min(calc(100% - 2 * var(--page-gutter)), var(--width-wide));
   margin: 0 auto;
   padding: clamp(76px, 9vw, 128px) 0;
+  scroll-margin-top: 96px;
 }
 
 .orientation header {
@@ -249,7 +263,7 @@
   grid-template-columns: minmax(0, 1.15fr) minmax(260px, .52fr);
   gap: 16px 8vw;
   align-items: end;
-  margin-bottom: clamp(36px, 5vw, 56px);
+  margin-bottom: clamp(32px, 4.5vw, 48px);
 }
 
 .orientation header p {
@@ -262,6 +276,7 @@
   font-size: .7rem;
   font-weight: 600;
   letter-spacing: .12em;
+  line-height: 1.5;
   text-transform: uppercase;
 }
 
@@ -278,15 +293,157 @@
   font-family: var(--font-display);
   font-size: clamp(2.2rem, 3.8vw, 3.6rem);
   font-weight: 400;
-  line-height: 1.02;
+  line-height: 1.04;
   letter-spacing: -.025em;
 }
 
 .orientation header span {
   display: block;
   color: var(--secondary);
-  font-size: .9rem;
-  line-height: 1.6;
+  font-size: .92rem;
+  line-height: 1.65;
+}
+
+.atlasDiagramWrap {
+  position: relative;
+  margin-bottom: 24px;
+  border: 1px solid var(--hairline);
+  border-radius: var(--radius-subtle);
+  background: #eceae1;
+  overflow: hidden;
+  box-shadow: 0 18px 48px rgb(21 46 39 / 5%);
+}
+
+.atlasReadout {
+  display: flex;
+  align-items: center;
+  gap: 14px;
+  padding: 14px 20px;
+  background: var(--paper);
+  border-bottom: 1px solid var(--hairline);
+}
+
+.atlasReadoutBadge {
+  display: inline-grid;
+  place-items: center;
+  width: 30px;
+  height: 30px;
+  flex-shrink: 0;
+  border-radius: 50%;
+  background: var(--deep);
+  color: var(--paper);
+  font-family: var(--font-display);
+  font-size: .95rem;
+  line-height: 1;
+}
+
+.atlasReadout div {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: baseline;
+  gap: 4px 12px;
+}
+
+.atlasReadout strong {
+  font-family: var(--font-display);
+  font-size: 1.15rem;
+  font-weight: 500;
+  color: var(--deep);
+}
+
+.atlasReadout small {
+  color: var(--secondary);
+  font-size: .84rem;
+  line-height: 1.45;
+}
+
+.atlasSvg {
+  display: block;
+  width: 100%;
+  height: auto;
+}
+
+.atlasSeaLabel {
+  fill: #305554;
+  font-family: var(--font-body);
+  font-size: 12px;
+  font-weight: 600;
+  letter-spacing: 0.16em;
+}
+
+.atlasAxisNote {
+  fill: #54645d;
+  font-family: var(--font-body);
+  font-size: 11px;
+  font-weight: 600;
+  letter-spacing: 0.14em;
+}
+
+.atlasMarkerGroup {
+  cursor: pointer;
+  outline: none;
+}
+
+.atlasMarkerHalo {
+  fill: rgb(143 72 48 / 12%);
+  transition: r 280ms var(--motion-ease-tactile), fill 240ms var(--motion-ease-tactile), opacity 240ms var(--motion-ease-tactile);
+  opacity: 0;
+}
+
+.atlasMarkerGroup[data-active="true"] .atlasMarkerHalo,
+.atlasMarkerGroup:hover .atlasMarkerHalo,
+.atlasMarkerGroup:focus-visible .atlasMarkerHalo {
+  opacity: 1;
+}
+
+.atlasMarkerDot {
+  fill: var(--paper);
+  stroke: #56655e;
+  stroke-width: 1.5;
+  transition: fill 220ms var(--motion-ease-tactile), stroke 220ms var(--motion-ease-tactile);
+}
+
+.atlasMarkerGroup[data-active="true"] .atlasMarkerDot {
+  fill: var(--deep);
+  stroke: var(--deep);
+}
+
+.atlasMarkerGroup:hover .atlasMarkerDot {
+  stroke: var(--clay);
+}
+
+.atlasMarkerGroup:focus-visible .atlasMarkerHalo {
+  fill: rgb(159 63 30 / 18%);
+  stroke: var(--focus-ink);
+  stroke-width: 2;
+}
+
+.atlasMarkerLetter {
+  fill: var(--deep);
+  font-family: var(--font-display);
+  font-size: 13px;
+  font-weight: 500;
+  pointer-events: none;
+  transition: fill 220ms var(--motion-ease-tactile);
+}
+
+.atlasMarkerGroup[data-active="true"] .atlasMarkerLetter {
+  fill: var(--paper);
+}
+
+.atlasMarkerText {
+  fill: #3d524a;
+  font-family: var(--font-body);
+  font-size: 12px;
+  font-weight: 500;
+  letter-spacing: 0.01em;
+  pointer-events: none;
+  transition: fill 220ms var(--motion-ease-tactile), font-weight 220ms var(--motion-ease-tactile);
+}
+
+.atlasMarkerGroup[data-active="true"] .atlasMarkerText {
+  fill: var(--deep);
+  font-weight: 600;
 }
 
 .orientation ol {
@@ -298,24 +455,48 @@
   padding: 0;
   border-top: 1px solid var(--hairline);
   border-left: 1px solid var(--hairline);
+  border-radius: var(--radius-subtle);
+  overflow: hidden;
 }
 
 .orientation li {
+  border-right: 1px solid var(--hairline);
+  border-bottom: 1px solid var(--hairline);
+  background: color-mix(in srgb, var(--paper) 52%, transparent);
+  transition: background-color 220ms var(--motion-ease-tactile);
+}
+
+.orientation li[data-active="true"] {
+  background: var(--paper);
+  box-shadow: inset 0 2px 0 var(--clay);
+}
+
+.zoneCardButton {
   display: grid;
   grid-template-columns: 32px 1fr;
   gap: 14px;
-  padding: 24px 22px;
-  border-right: 1px solid var(--hairline);
-  border-bottom: 1px solid var(--hairline);
-  background: color-mix(in srgb, var(--paper) 45%, transparent);
-  transition: background-color var(--motion-standard) var(--motion-ease-standard);
+  align-items: start;
+  width: 100%;
+  height: 100%;
+  min-height: 44px;
+  padding: 22px 20px;
+  background: transparent;
+  border: 0;
+  color: inherit;
+  text-align: left;
+  cursor: pointer;
+  transition: transform 180ms var(--motion-ease-tactile);
 }
 
-.orientation li:hover {
-  background: var(--paper);
+.zoneCardButton:hover {
+  background: color-mix(in srgb, var(--paper) 82%, transparent);
 }
 
-.orientation li > span {
+.zoneCardButton:active {
+  transform: scale(0.985);
+}
+
+.zoneBadge {
   display: inline-grid;
   place-items: center;
   width: 28px;
@@ -326,18 +507,26 @@
   font-family: var(--font-display);
   font-size: .88rem;
   line-height: 1;
+  transition: background-color 220ms var(--motion-ease-tactile), color 220ms var(--motion-ease-tactile), border-color 220ms var(--motion-ease-tactile);
 }
 
-.orientation li div {
+.orientation li[data-active="true"] .zoneBadge {
+  background: var(--deep);
+  border-color: var(--deep);
+  color: var(--paper);
+}
+
+.zoneBody {
   display: grid;
-  gap: 6px;
+  gap: 5px;
 }
 
 .orientation strong {
   font-family: var(--font-display);
   font-size: 1.2rem;
   font-weight: 500;
-  line-height: 1.15;
+  line-height: 1.18;
+  color: var(--deep);
 }
 
 .orientation small {
@@ -355,31 +544,69 @@
     grid-template-columns: repeat(2, minmax(0, 1fr));
   }
   .stage { min-height: 520px; }
-  .run[data-enhanced="true"] { height: 240vh; }
+  .run[data-enhanced="true"] { height: 210vh; }
 }
 
-@media (max-width: 600px) {
+/* Dedicated clean mobile stacked composition — NO SVG pills behind photography or heading. */
+@media (max-width: 760px) {
   .signature { padding-top: 72px; }
-  .stage { height: calc(92svh - 76px); min-height: 480px; }
-  .run[data-enhanced="true"] { height: 220vh; }
-  .stageCopy h3 { font-size: clamp(2.1rem, 10vw, 3.2rem); }
+  .run,
+  .run[data-enhanced="true"] { height: auto; }
+  .stage,
+  .run[data-enhanced="true"] .stage {
+    position: relative;
+    top: auto;
+    height: auto;
+    min-height: 0;
+    aspect-ratio: 4 / 5;
+    background: var(--deep);
+  }
+  .planField,
+  .approach,
+  .grove,
+  .renderer,
+  .progress {
+    display: none;
+  }
+  .horizon {
+    opacity: 1;
+    transform: none;
+  }
+  .stageScrim {
+    opacity: 1;
+    height: 52%;
+  }
+  .motionCopy { display: none; }
+  .reducedCopy {
+    display: block;
+    color: var(--paper) !important;
+    text-shadow: 0 2px 24px rgb(0 0 0 / 38%) !important;
+    bottom: 28px;
+  }
+  .reducedCopy p { color: #dfe9e4 !important; margin-bottom: 12px; }
+  .reducedCopy p::before { background: rgb(255 253 249 / 72%) !important; }
+  .stageCopy h3 { font-size: clamp(2.1rem, 9.8vw, 3.1rem); line-height: 1.04; }
+  .atlasMarkerText { font-size: 13.5px; }
   .orientation ol { grid-template-columns: 1fr; }
-  .orientation li { padding: 20px 18px; }
+  .zoneCardButton { padding: 18px 16px; }
 }
 
 @media (prefers-reduced-motion: reduce) {
   .run { height: auto !important; }
-  .stage { position: relative !important; top: auto !important; }
-  .planField, .approach, .grove, .renderer, .architecture { display: none; }
-  .horizon { opacity: 1; clip-path: none; transform: none; }
-  .datum { top: 50%; }
-  .progress { display: none; }
+  .stage { position: relative !important; top: auto !important; background: var(--deep); }
+  .planField, .approach, .grove, .renderer, .progress { display: none; }
+  .horizon { opacity: 1; transform: none; }
+  .stageScrim { opacity: 1; }
   .motionCopy { display: none; }
-  .reducedCopy { display: block; }
+  .reducedCopy { display: block; color: var(--paper) !important; text-shadow: 0 2px 24px rgb(0 0 0 / 38%) !important; }
+  .reducedCopy p { color: #dfe9e4 !important; }
+  .reducedCopy p::before { background: rgb(255 253 249 / 72%) !important; }
 }
 
 @media (forced-colors: active) {
-  .planField, .plane, .renderer, .architecture, .datum { display: none; }
+  .planField, .plane, .renderer, .stageScrim { display: none; }
   .stage { height: auto; min-height: 420px; color: CanvasText; background: Canvas; border-block: 1px solid CanvasText; }
-  .stageCopy { position: relative; left: auto; bottom: auto; padding: 64px var(--page-gutter); text-shadow: none; }
+  .stageCopy { position: relative; left: auto; bottom: auto; padding: 64px var(--page-gutter); color: CanvasText !important; text-shadow: none !important; }
+  .atlasMarkerDot { stroke: CanvasText; }
+  .orientation li[data-active="true"] { outline: 2px solid Highlight; }
 }
